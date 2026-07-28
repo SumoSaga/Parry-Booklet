@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PARRY — Rulebook (Flipbook)</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+
+/* ============================================================
+   PARRY — print booklet.  8.5 x 11in pages.
+   Export: Chrome ▸ Print ▸ Portrait ▸ Margins None ▸ Background graphics ON
+   ============================================================ */
+@page{ size:8.5in 11in; margin:0 }
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --void:#0a0d10; --ink:#f2ece0; --dim:#aab3b9; --faint:#7d858b;
+  --gold:#c9702f; --gold2:#efa661; --hot:#ffcf94;
+  --steel:#8fb0d4; --line:#3a3128; --line2:#5a4e3f;
+}
+body{background:#0a0c0e;font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif;
+     display:flex;flex-direction:column;align-items:center;gap:24px;padding:24px}
+@media print{ body{padding:0;gap:0;background:#fff} }
+
+.pg{position:relative;width:816px;height:1056px;overflow:hidden;background:var(--void);color:var(--ink);
+    box-shadow:0 24px 70px rgba(0,0,0,.8)}
+@media print{ .pg{page-break-after:always;break-after:page;box-shadow:none} .pg:last-child{page-break-after:auto} }
+
+/* --- art helpers --- */
+.art{position:absolute;inset:0;background-repeat:no-repeat;background-size:cover}
+.shade{position:absolute;inset:0}
+.sh-full{background:linear-gradient(180deg,rgba(6,9,11,.86) 0%,rgba(6,9,11,.25) 26%,rgba(6,9,11,.30) 55%,rgba(6,9,11,.93) 86%,#06090b 100%)}
+.sh-bottom{background:linear-gradient(180deg,transparent 34%,rgba(6,9,11,.80) 66%,#06090b 92%)}
+.sh-side{background:linear-gradient(90deg,rgba(6,9,11,.96) 0%,rgba(6,9,11,.86) 38%,rgba(6,9,11,.25) 68%,transparent 100%)}
+.sh-side-r{background:linear-gradient(270deg,rgba(6,9,11,.96) 0%,rgba(6,9,11,.86) 38%,rgba(6,9,11,.25) 68%,transparent 100%)}
+.vig{background:radial-gradient(115% 75% at 50% 45%,transparent 40%,rgba(0,0,0,.35) 78%,rgba(0,0,0,.82) 100%)}
+/* heavy text-column scrims — body copy must never fight the art */
+.sh-col{background:linear-gradient(90deg,rgba(5,8,10,.975) 0%,rgba(5,8,10,.965) 50%,rgba(5,8,10,.86) 64%,rgba(5,8,10,.42) 82%,rgba(5,8,10,0) 100%)}
+.sh-col-r{background:linear-gradient(270deg,rgba(5,8,10,.975) 0%,rgba(5,8,10,.965) 50%,rgba(5,8,10,.86) 64%,rgba(5,8,10,.42) 82%,rgba(5,8,10,0) 100%)}
+.sh-lower{background:linear-gradient(180deg,rgba(6,9,11,.30) 0%,rgba(6,9,11,.04) 13%,rgba(6,9,11,.10) 27%,rgba(6,9,11,.70) 45%,rgba(6,9,11,.94) 60%,#06090b 76%)}
+.glowT{position:absolute;left:0;right:0;z-index:5;pointer-events:none;
+  background:radial-gradient(58% 100% at 50% 50%,rgba(4,7,9,.88) 0%,rgba(4,7,9,.62) 46%,transparent 100%)}
+
+/* --- type --- */
+.cz{font-family:"Cinzel",Georgia,serif}
+h1.big{font-family:"Cinzel",Georgia,serif;font-weight:900;font-size:76px;letter-spacing:.16em;
+  text-transform:uppercase;color:#f8eeda;text-shadow:0 0 44px rgba(255,140,50,.55),0 5px 22px rgba(0,0,0,.95)}
+h2.ch{font-family:"Cinzel",Georgia,serif;font-weight:900;font-size:46px;letter-spacing:.13em;
+  text-transform:uppercase;color:#f6e8d2;text-shadow:0 0 32px rgba(255,140,50,.42),0 4px 16px rgba(0,0,0,.95)}
+.kicker{font-family:"Cinzel",Georgia,serif;font-size:12px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold2)}
+.sub{font-size:16px;font-style:italic;color:#cbb99f;letter-spacing:.04em}
+h3.sec{font-family:"Cinzel",Georgia,serif;font-size:13px;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--gold);border-bottom:1px solid var(--line);padding-bottom:6px;margin:26px 0 12px}
+h3.sec:first-child{margin-top:0}
+p{font-size:14.5px;line-height:1.6;color:var(--dim);margin-bottom:11px}
+p.lead{font-size:16px;color:#d7cdbc;font-style:italic;line-height:1.65}
+b.hl{color:var(--hot);font-weight:400}
+b.hb{color:#cfe2f6;font-weight:400}
+em.t{color:var(--steel);font-style:normal}
+.body{position:absolute;left:64px;right:64px;z-index:5}
+
+/* flourish */
+.fl{display:flex;align-items:center;gap:14px;margin:14px 0}
+.fl i{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.fl b{color:var(--gold2);font-size:11px;letter-spacing:.3em}
+
+/* panels / tables */
+.panel{background:linear-gradient(180deg,rgba(9,12,15,.90),rgba(11,15,18,.96));
+  border:1px solid var(--line2);border-radius:2px;padding:16px 18px;position:relative;margin:14px 0;
+  box-shadow:0 12px 34px rgba(0,0,0,.6)}
+.panel::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold) 22%,var(--hot) 50%,var(--gold) 78%,transparent)}
+.panel .pt{font-family:"Cinzel",Georgia,serif;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold2);margin-bottom:7px}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:13.5px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid rgba(90,78,63,.45);color:var(--dim);vertical-align:top}
+th{font-family:"Cinzel",Georgia,serif;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);border-bottom-color:var(--line2)}
+td.c{color:var(--gold2);font-family:"Cinzel",Georgia,serif;white-space:nowrap;width:52px}
+td b{color:#e9dcc6;font-weight:400}
+td em,li em{color:var(--steel);font-style:normal}
+
+/* cost bullets */
+.cost{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;
+  font-family:"Cinzel",Georgia,serif;font-size:11.5px;color:#16110b;flex:0 0 22px;
+  background:radial-gradient(circle at 34% 28%,#ffc98a,#c9702f);border:1px solid #ffcf94}
+.row{display:flex;gap:10px;margin-bottom:8px;font-size:13.5px;line-height:1.5;color:var(--dim)}
+.row b{color:#e9dcc6;font-weight:400}
+
+/* margin ladder */
+.rung{display:flex;align-items:center;gap:10px;margin-bottom:7px}
+.bar{height:24px;border-radius:2px;display:flex;align-items:center;padding-left:11px;
+     font-family:"Cinzel",Georgia,serif;font-size:11.5px;letter-spacing:.17em;color:#1a1208}
+.b1{width:34%;background:linear-gradient(90deg,#8a5a2c,#c98a4e)}
+.b2{width:58%;background:linear-gradient(90deg,#b5601f,#f0a256)}
+.b3{width:84%;background:linear-gradient(90deg,#d4491c,#ffc07a);box-shadow:0 0 18px rgba(255,140,60,.5)}
+.pts{font-family:"Cinzel",Georgia,serif;font-size:15px;color:var(--hot);min-width:50px}
+.nm{font-size:12.5px;color:var(--faint);font-style:italic}
+
+/* pips */
+.pips{display:flex;gap:6px;margin:4px 0 2px}
+.pip{width:17px;height:17px;border-radius:50%;border:2px solid #4b555d;background:radial-gradient(circle at 34% 28%,#262c31,#12161a)}
+.pip.on{border-color:#ef9552;background:radial-gradient(circle at 34% 28%,#f9a95e,#a63f18);box-shadow:0 0 9px rgba(226,124,52,.6)}
+.pip.st{border-color:#a9c9ea;background:radial-gradient(circle at 34% 28%,#cfe2f6,#5d7a99);box-shadow:0 0 8px rgba(140,180,225,.5)}
+
+/* statblocks */
+.mob{border-left:2px solid var(--gold);padding:2px 0 2px 12px;margin-bottom:13px;
+  background:linear-gradient(90deg,rgba(201,112,47,.06),transparent)}
+.mob .n{font-family:"Cinzel",Georgia,serif;font-size:15px;color:#f0e4d0;letter-spacing:.08em}
+.mob .q{font-size:12.5px;color:var(--faint);font-style:italic;margin:2px 0 4px}
+.mob .s{font-size:12.5px;color:var(--gold2);font-family:"Cinzel",Georgia,serif}
+.mob .d{font-size:12.5px;color:var(--dim);line-height:1.45}
+
+/* ---- illustrated creature entries ---- */
+.cre{position:relative;margin-bottom:22px;display:flex;gap:18px;align-items:flex-start}
+.cre .plate{flex:0 0 232px;height:262px;position:relative;overflow:hidden;border:1px solid var(--line2);
+  border-radius:2px;box-shadow:0 14px 34px rgba(0,0,0,.7)}
+.cre .plate .im{position:absolute;inset:0;background-repeat:no-repeat;background-size:cover}
+.cre .plate .fade{position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 52%,rgba(7,10,12,.55) 78%,rgba(7,10,12,.9) 100%),
+             radial-gradient(120% 90% at 50% 40%,transparent 45%,rgba(0,0,0,.45) 100%)}
+.cre .plate::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold) 25%,var(--hot) 50%,var(--gold) 75%,transparent)}
+.cre .info{flex:1;min-width:0}
+.cre .nm2{font-family:"Cinzel",Georgia,serif;font-size:22px;color:#f4e8d4;letter-spacing:.1em}
+.cre .tier{display:inline-block;font-family:"Cinzel",Georgia,serif;font-size:9.5px;letter-spacing:.22em;
+  text-transform:uppercase;color:#12161a;background:linear-gradient(90deg,#c9702f,#efa661);
+  padding:2px 9px;border-radius:2px;margin-left:9px;vertical-align:middle}
+.cre .tier.cold{background:linear-gradient(90deg,#4a6b8c,#9cc4f0)}
+.cre .qt{font-size:13px;color:#b9a892;font-style:italic;margin:5px 0 9px;line-height:1.5}
+.cre .line{font-family:"Cinzel",Georgia,serif;font-size:12.5px;color:var(--hot);
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:6px 0;margin-bottom:9px}
+.cre .txt{font-size:13px;color:var(--dim);line-height:1.55;margin-bottom:8px}
+.cre .ab{font-size:12.5px;color:var(--dim);line-height:1.5;margin-bottom:5px}
+.cre .ab b{color:var(--hot);font-weight:400}
+.cre .ab b.w{color:#cfe2f6}
+/* compact landscape vignettes for lore / concept plates */
+.cre.sm{margin-bottom:18px;gap:20px}
+.cre.sm .plate{flex:0 0 274px;height:196px}
+.cre.sm .plate .fade{background:linear-gradient(180deg,transparent 46%,rgba(7,10,12,.50) 76%,rgba(7,10,12,.86) 100%),
+             radial-gradient(120% 90% at 50% 45%,transparent 48%,rgba(0,0,0,.40) 100%)}
+.cre.sm .nm2{font-size:19px}
+.cre.sm .qt{margin:4px 0 7px;font-size:12.5px}
+.cre.sm .txt{font-size:12.5px;margin-bottom:0}
+
+/* folio */
+.folio{position:absolute;bottom:26px;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:#5b5348;z-index:6}
+.fl-l{left:64px} .fl-r{right:64px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+
+
+/* ══════════════ flipbook shell ══════════════ */
+html,body{height:100%}
+body{margin:0;padding:0;overflow:hidden;background:
+  radial-gradient(1400px 900px at 50% -18%,#2a2119 0%,transparent 62%),
+  radial-gradient(1100px 700px at 50% 118%,#141b21 0%,transparent 64%),#07090b;}
+#viewer{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;user-select:none;-webkit-user-select:none}
+#fitbox{position:relative}
+#scaler{position:absolute;top:0;left:0;transform-origin:top left;perspective:3000px}
+#stage{position:relative;width:1632px;height:1056px;transform-style:preserve-3d;
+  transition:transform .55s cubic-bezier(.4,.05,.25,1)}
+#stage::before{content:"";position:absolute;left:-70px;right:-70px;bottom:-52px;height:88px;
+  background:radial-gradient(50% 100% at 50% 0,rgba(0,0,0,.62),rgba(0,0,0,.28) 46%,transparent 76%);
+  pointer-events:none}
+
+.leaf{position:absolute;top:0;left:816px;width:816px;height:1056px;
+  transform-origin:left center;transform-style:preserve-3d;
+  transition:transform .82s cubic-bezier(.42,.02,.24,1)}
+.leaf.flipped{transform:rotateY(-180deg)}
+/* leaves far from the open spread are skipped by the renderer entirely */
+.leaf.far{content-visibility:hidden;contain-intrinsic-size:816px 1056px}
+.leaf.moving{will-change:transform}
+.face{position:absolute;inset:0;overflow:hidden;background:#07090b;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  box-shadow:0 18px 46px rgba(0,0,0,.6)}
+.face.back{transform:rotateY(180deg)}
+.face .pg{margin:0!important;box-shadow:none!important;border:0!important}
+.face [data-bgi]{background-color:#0a0d10}
+
+/* spine shading: front faces sit on the right, back faces on the left */
+.spine{position:absolute;top:0;bottom:0;width:78px;pointer-events:none;z-index:60}
+.front .spine{left:0;background:linear-gradient(90deg,rgba(0,0,0,.62),rgba(0,0,0,.22) 40%,transparent)}
+.back  .spine{right:0;background:linear-gradient(270deg,rgba(0,0,0,.62),rgba(0,0,0,.22) 40%,transparent)}
+.face.blank{background:#0a0c0e;display:flex;align-items:center;justify-content:center}
+.endplate{text-align:center;opacity:.5}
+.ep1{font-family:"Cinzel",Georgia,serif;font-size:40px;letter-spacing:.42em;color:#c9702f}
+.ep2{font-family:"Cinzel",Georgia,serif;font-size:11px;letter-spacing:.3em;color:#6b6053;
+  text-transform:uppercase;margin-top:14px}
+
+/* click zones */
+.zone{position:absolute;top:0;bottom:0;width:50%;z-index:70;cursor:pointer}
+.zone.l{left:0}.zone.r{right:0}
+.zone.off{cursor:default}
+
+/* ══════════════ chrome ══════════════ */
+#hud{position:fixed;bottom:0;left:0;right:0;height:64px;display:flex;align-items:center;
+  justify-content:center;gap:16px;z-index:200;
+  background:linear-gradient(0deg,rgba(7,9,11,.94),rgba(7,9,11,0));
+  font-family:"Cinzel",Georgia,serif}
+.btn{appearance:none;border:1px solid #4d4034;background:rgba(22,26,30,.9);color:#d8c9b2;
+  font-family:"Cinzel",Georgia,serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+  padding:8px 15px;border-radius:2px;cursor:pointer;transition:.16s}
+.btn:hover{border-color:#c9702f;color:#f3d9b3;background:rgba(40,30,22,.95)}
+.btn:disabled{opacity:.3;cursor:default;border-color:#333;color:#777;background:rgba(22,26,30,.6)}
+#count{font-size:12px;letter-spacing:.22em;color:#c9a06a;min-width:150px;text-align:center}
+#track{position:relative;width:min(38vw,420px);height:3px;background:#2c3238;border-radius:2px;cursor:pointer}
+#fill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#8a4a1e,#efa661);border-radius:2px;
+  transition:width .3s}
+#track .knob{position:absolute;top:50%;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;
+  background:#efa661;box-shadow:0 0 10px rgba(239,166,97,.75);transition:left .3s}
+
+/* contents drawer */
+#toc{position:fixed;top:0;left:0;bottom:0;width:290px;z-index:300;overflow-y:auto;
+  background:linear-gradient(180deg,rgba(12,15,18,.985),rgba(9,11,13,.985));
+  border-right:1px solid #3a3229;transform:translateX(-100%);transition:transform .3s;
+  padding:26px 0 30px;box-shadow:22px 0 60px rgba(0,0,0,.6)}
+#toc.open{transform:none}
+#toc h4{font-family:"Cinzel",Georgia,serif;font-size:11px;letter-spacing:.3em;color:#c9702f;
+  text-transform:uppercase;margin:0 0 14px;padding:0 24px}
+#toc a{display:flex;justify-content:space-between;gap:12px;padding:9px 24px;color:#b3a58f;
+  font:14px/1.35 "Iowan Old Style",Georgia,serif;text-decoration:none;border-left:2px solid transparent}
+#toc a:hover{background:rgba(201,112,47,.10);color:#f3d9b3}
+#toc a.on{border-left-color:#c9702f;color:#efa661;background:rgba(201,112,47,.07)}
+#toc a span{font-family:"Cinzel",Georgia,serif;font-size:11px;color:#6f6659}
+#tocBtn{position:fixed;top:16px;left:16px;z-index:310}
+#fsBtn{position:fixed;top:16px;right:16px;z-index:310}
+#hint{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:210;
+  font-family:"Cinzel",Georgia,serif;font-size:10.5px;letter-spacing:.24em;color:#6b6053;
+  text-transform:uppercase;transition:opacity .6s}
+#hint.gone{opacity:0}
+
+/* ══════════════ single-page mode ══════════════ */
+body.single #stage{width:816px}
+body.single .leaf{left:0;transform:none!important;transition:none;display:none;z-index:1!important}
+body.single .leaf.act{display:block}
+body.single .face{backface-visibility:visible;-webkit-backface-visibility:visible;display:none}
+body.single .face.show{display:block;transform:none;animation:slide .34s ease}
+body.single .spine{display:none}
+@keyframes slide{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:none}}
+body.single #track{width:46vw}
+body.single #count{min-width:110px;font-size:11px}
+@media(max-width:640px){#hint{display:none}#count{min-width:90px}.btn{padding:7px 11px;font-size:10px}}
+
+</style>
+</head>
+<body>
+
+<button class="btn" id="tocBtn">☰ Contents</button>
+<button class="btn" id="fsBtn">⛶ Fullscreen</button>
+<div id="hint">← → to turn · click a page edge · C for contents · F for fullscreen</div>
+
+<nav id="toc">
+  <h4>Contents</h4>
+  <a href="#" data-p="1">COVER<span>1</span></a>
+  <a href="#" data-p="2">EPIGRAPH<span>2</span></a>
+  <a href="#" data-p="3">CONTENTS<span>3</span></a>
+  <a href="#" data-p="4">THE GAME<span>4</span></a>
+  <a href="#" data-p="5">THE LOOP<span>5</span></a>
+  <a href="#" data-p="6">ATTACK &amp; DEFENSE (left)<span>6</span></a>
+  <a href="#" data-p="7">PERFECT PARRY (right)<span>7</span></a>
+  <a href="#" data-p="8">MANEUVERS<span>8</span></a>
+  <a href="#" data-p="9">GRIT &amp; WOUNDS<span>9</span></a>
+  <a href="#" data-p="10">POISE<span>10</span></a>
+  <a href="#" data-p="11">MANA<span>11</span></a>
+  <a href="#" data-p="12">DOMAINS I<span>12</span></a>
+  <a href="#" data-p="13">DOMAINS II<span>13</span></a>
+  <a href="#" data-p="14">YOUR CHARACTER<span>14</span></a>
+  <a href="#" data-p="15">TRAITS<span>15</span></a>
+  <a href="#" data-p="16">ARMS<span>16</span></a>
+  <a href="#" data-p="17">ARMOR<span>17</span></a>
+  <a href="#" data-p="18">REST &amp; RECOVERY<span>18</span></a>
+  <a href="#" data-p="19">DEATH MOVES<span>19</span></a>
+  <a href="#" data-p="20">BESTIARY OPENER<span>20</span></a>
+  <a href="#" data-p="21">CRUCIBLE — RANK &amp; FILE<span>21</span></a>
+  <a href="#" data-p="22">CRUCIBLE — ELITES<span>22</span></a>
+  <a href="#" data-p="23">THE BISHOP<span>23</span></a>
+  <a href="#" data-p="24">FALLEN — RANK &amp; FILE<span>24</span></a>
+  <a href="#" data-p="25">DEATH INCARNATE<span>25</span></a>
+  <a href="#" data-p="26">THE WORLD<span>26</span></a>
+  <a href="#" data-p="27">THE ROAD<span>27</span></a>
+  <a href="#" data-p="28">BACK COVER<span>28</span></a>
+</nav>
+
+<div id="viewer">
+  <div id="fitbox">
+    <div id="scaler">
+      <div id="stage">
+<div class="leaf" data-leaf="0">
+  <div class="face front" data-page="1"><div class="pg">
+  <div class="art" data-bgi="crusader.jpg" style="background-size:1180px 2058px;background-position:-180px -300px"></div>
+  <div class="shade sh-full"></div><div class="shade vig"></div>
+  <div style="position:absolute;top:96px;left:0;right:0;text-align:center;z-index:5">
+    <div class="kicker" style="margin-bottom:20px">A Revelry Project</div>
+    <h1 class="big" style="font-size:112px;letter-spacing:.2em">Parry</h1>
+    <div class="fl" style="margin:22px 64px"><i></i><b>◆</b><i></i></div>
+    <div class="sub" style="font-size:18px">every blow is a contest</div>
+  </div>
+  <div style="position:absolute;bottom:88px;left:0;right:0;text-align:center;z-index:5">
+    <div class="cz" style="font-size:13px;letter-spacing:.34em;color:#c8b79c;text-transform:uppercase">
+      A dark-fantasy roleplaying game<br>of duels, guard-breaks &amp; hard-won victories
+    </div>
+  </div>
+</div><div class="spine"></div></div>
+  <div class="face back" data-page="2"><div class="pg">
+  <div class="art" data-bgi="ashen-blade.jpg" style="background-size:1120px 1120px;background-position:-150px -30px;opacity:.55"></div>
+  <div class="shade" style="background:linear-gradient(180deg,#06090b 0%,rgba(6,9,11,.5) 40%,rgba(6,9,11,.75) 70%,#06090b 100%)"></div>
+  <div class="body" style="top:380px;text-align:center">
+    <p class="lead" style="font-size:22px;line-height:1.7;color:#ddd0ba">
+      “Anyone can swing a sword.<br>
+      The fight is decided by who reads the other first.”
+    </p>
+    <div class="fl" style="margin:26px 120px"><i></i><b>◆</b><i></i></div>
+    <p style="color:var(--faint);font-size:13px;letter-spacing:.2em;text-transform:uppercase" class="cz">
+      — attributed to the first Temper
+    </p>
+  </div>
+  <div class="folio fl-l">Parry</div>
+</div><div class="spine"></div></div>
+</div>
+<div class="leaf" data-leaf="1">
+  <div class="face front" data-page="3"><div class="pg">
+  <div class="art" data-bgi="night-walker.jpg" style="background-size:1000px 1314px;background-position:180px -130px"></div>
+  <div class="shade sh-side"></div>
+  <div class="body" style="top:100px;right:330px">
+    <div class="kicker">The Book</div>
+    <h2 class="ch" style="font-size:40px;margin-top:8px">Contents</h2>
+    <div class="fl"><i></i><b>◆</b><i></i></div>
+    <table style="margin-top:18px">
+      <tr><td class="c">I</td><td><b>The Game</b><br><em>what Parry is</em></td><td class="c" style="text-align:right">1</td></tr>
+      <tr><td class="c">II</td><td><b>Attack &amp; Defense</b><br><em>the opposed roll</em></td><td class="c" style="text-align:right">3</td></tr>
+      <tr><td class="c">III</td><td><b>Maneuvers</b><br><em>spending the margin</em></td><td class="c" style="text-align:right">5</td></tr>
+      <tr><td class="c">IV</td><td><b>Grit &amp; Wounds</b><br><em>taking harm</em></td><td class="c" style="text-align:right">6</td></tr>
+      <tr><td class="c">V</td><td><b>Poise</b><br><em>breaking a monster</em></td><td class="c" style="text-align:right">7</td></tr>
+      <tr><td class="c">VI</td><td><b>Mana &amp; Magic</b><br><em>the ten domains</em></td><td class="c" style="text-align:right">8</td></tr>
+      <tr><td class="c">VII</td><td><b>Your Character</b><br><em>attributes &amp; traits</em></td><td class="c" style="text-align:right">11</td></tr>
+      <tr><td class="c">VIII</td><td><b>Arms &amp; Armor</b></td><td class="c" style="text-align:right">13</td></tr>
+      <tr><td class="c">IX</td><td><b>Rest &amp; Death</b><br><em>recovery &amp; the last roll</em></td><td class="c" style="text-align:right">15</td></tr>
+      <tr><td class="c">X</td><td><b>Bestiary</b><br><em>the Crucible &amp; the Fallen</em></td><td class="c" style="text-align:right">17</td></tr>
+    </table>
+  </div>
+  <div class="folio fl-l">Contents</div>
+</div><div class="spine"></div></div>
+  <div class="face back" data-page="4"><div class="pg">
+  <div class="art" data-bgi="wanderer.jpg" style="background-size:1060px 1498px;background-position:-118px -26px"></div>
+  <div class="shade" style="background:linear-gradient(180deg,rgba(6,9,11,.28) 0%,rgba(6,9,11,.04) 12%,rgba(6,9,11,.16) 30%,rgba(6,9,11,.78) 46%,rgba(6,9,11,.95) 58%,#06090b 72%)"></div>
+  <div class="shade vig"></div>
+  <div class="body" style="top:560px">
+    <div class="kicker">Chapter I</div>
+    <h2 class="ch" style="margin-top:8px">The Game</h2>
+    <div class="fl"><i></i><b>◆</b><i></i></div>
+    <p class="lead">Most systems ask whether you hit. Parry asks <b class="hl">how well</b> — and then
+      hands you that answer as currency to spend.</p>
+    <p>You and your foe both throw a d20. The <b class="hl">difference</b> between your totals is
+      everything: beat their guard by a hair and you land a glancing blow; beat it soundly and you
+      can wound them, disarm them, or drive them off a ledge. Read the swing perfectly and your
+      blades bind — turning the whole fight on its head.</p>
+    <p>Combat is deliberate and lethal. Greed is punished. Menacing things walk the dark. And when
+      the monster finally falls, <b class="hl">you will know you earned it.</b></p>
+  </div>
+  <div class="folio fl-l">I · The Game</div><div class="folio fl-r">1</div>
+</div><div class="spine"></div></div>
+</div>
+<div class="leaf" data-leaf="2">
+  <div class="face front" data-page="5"><div class="pg">
+  <div class="art" data-bgi="night-walker.jpg" style="background-size:1240px 1630px;background-position:-300px -120px;opacity:.42"></div>
+  <div class="shade sh-col-r"></div>
+  <div class="shade" style="background:linear-gradient(180deg,rgba(6,9,11,.88),rgba(6,9,11,.80) 38%,rgba(6,9,11,.86) 76%,#06090b 100%)"></div>
+  <div class="body" style="top:84px;left:64px;right:64px">
+    <div class="kicker">Chapter I</div>
+    <h2 class="ch" style="margin-top:8px;font-size:38px">The Loop</h2>
+    <div class="fl"><i></i><b>◆</b><i></i></div>
+
+    <p class="lead" style="margin-bottom:16px">There is no turn order. There is only who holds the
+      moment — and whether they can keep it.</p>
+
+    <h3 class="sec">The Spotlight</h3>
+    <p>Play passes back and forth between the party and the Storyteller. When it is the party's
+      moment, <b class="hl">any</b> player may act — whoever the fiction points at. Nobody waits
+      through nine other turns to matter; you talk, you plan, you go.</p>
+
+    <h3 class="sec">Parity</h3>
+    <p>Every action you roll ends one of two ways, and the die itself decides:</p>
+    <div class="panel" style="margin-top:10px">
+      <div class="row"><span class="cost" style="background:radial-gradient(circle at 34% 28%,#a9c9ea,#4a6b8c);border-color:#cfe2f6;color:#0d1218">E</span>
+        <div><b>Even.</b> Your side <b class="hl">keeps the spotlight</b>, and you gain a
+          <b class="hl">Mana</b>. Press the advantage — someone else goes now.</div></div>
+      <div class="row" style="margin-bottom:0"><span class="cost">O</span>
+        <div><b>Odd.</b> The spotlight <b class="hl">flips to the Storyteller</b> — even if you
+          succeeded brilliantly. A won exchange can still hand them the initiative.</div></div>
+    </div>
+    <p style="font-size:13.5px;margin-top:12px">That single rule does the work of an initiative
+      order, a resource economy and a tension clock at once. The party's best rounds are the ones
+      where the dice keep coming up even and the pressure never lets off — and everyone at the
+      table is watching each roll, because each one decides whether the turn is still theirs.</p>
+
+    <h3 class="sec">Fear</h3>
+    <p style="margin-bottom:0">When the spotlight swings back, the Storyteller spends
+      <b class="hl">Fear</b>: banked currency that buys extra attacks, monster abilities and
+      reinforcements. Fear accrues while the party rests and while the party gambles. The dark is
+      always saving up for something.</p>
+  </div>
+  <div class="folio fl-l">I · The Game</div><div class="folio fl-r">2</div>
+</div><div class="spine"></div></div>
+  <div class="face back" data-page="6"><div class="pg">
+  <div class="art" data-bgi="knight-blue.jpg" style="background-size:920px 1528px;background-position:-20px -272px"></div>
+  <div class="shade" style="background:linear-gradient(135deg,rgba(47,111,208,.30),transparent 60%);mix-blend-mode:color"></div>
+  <div class="shade" style="background:linear-gradient(180deg,rgba(6,9,11,.80) 0%,rgba(6,9,11,.20) 22%,transparent 44%,rgba(6,9,11,.72) 68%,#06090b 92%)"></div>
+  <div style="position:absolute;top:60px;left:0;right:0;text-align:center;z-index:6">
+    <div class="kicker">Chapter II</div>
+    <h2 class="ch" style="margin-top:8px;font-size:40px">Attack &amp; Defense</h2>
+  </div>
+  <!-- rolled die -->
+  <div style="position:absolute;left:70px;top:470px;z-index:7;transform:rotate(-13deg)">
+    <div style="position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);width:150px;height:30px;border-radius:50%;
+                background:radial-gradient(ellipse at center,rgba(0,0,0,.8),transparent 70%);filter:blur(5px)"></div>
+    <svg width="150" height="150" viewBox="-60 -60 120 120" style="filter:drop-shadow(0 12px 20px rgba(0,0,0,.8))">
+      <polygon points="0,-24 0,-50 43.3,-25 43.3,25 21,12" fill="#2f6fd0" stroke="#bfe0ff" stroke-width="1.6"/>
+      <polygon points="21,12 43.3,25 0,50 -43.3,25 -21,12" fill="#12305c" stroke="#bfe0ff" stroke-width="1.6"/>
+      <polygon points="-21,12 -43.3,25 -43.3,-25 0,-50 0,-24" fill="#1e4a86" stroke="#bfe0ff" stroke-width="1.6"/>
+      <polygon points="0,-24 21,12 -21,12" fill="#8fc4ff" stroke="#dceeff" stroke-width="1.8"/>
+      <polygon points="0,-50 43.3,-25 43.3,25 0,50 -43.3,25 -43.3,-25" fill="none" stroke="#d5eaff" stroke-width="2.6"/>
+      <text x="0" y="7" font-size="23" fill="#0d2140" text-anchor="middle" class="cz" font-weight="900">20</text>
+    </svg>
+  </div>
+  <div class="body" style="top:632px">
+    <div class="panel">
+      <div class="pt">◆ The Exchange</div>
+      <p style="margin-bottom:8px">The attacker rolls <b class="hl">d20 + Ability + Weapon Atk</b>. The defender
+        answers with <b class="hl">d20 + Ability + Def</b> — or, if a lesser foe, a flat Defense value.</p>
+      <p style="margin:0">Defense equal or higher, and the blow is <b class="hl">turned aside</b>. Otherwise the
+        <b class="hl">difference</b> between the totals becomes points to spend.</p>
+    </div>
+    <div class="rung"><div class="bar b1">GLANCING</div><div class="pts">1 pt</div><div class="nm">beat them by 1–4</div></div>
+    <div class="rung"><div class="bar b2">SOLID</div><div class="pts">2 pts</div><div class="nm">by 5–9</div></div>
+    <div class="rung"><div class="bar b3">DEVASTATING</div><div class="pts">3 pts</div><div class="nm">by 10 or more</div></div>
+  </div>
+  <div class="folio fl-l">II · Attack &amp; Defense</div><div class="folio fl-r">3</div>
+</div><div class="spine"></div></div>
+</div>
+<div class="leaf" data-leaf="3">
+  <div class="face front" data-page="7"><div class="pg">
+  <div class="art" data-bgi="knight-green.jpg" style="background-size:900px 1106px;background-position:-42px -25px"></div>
+  <div class="shade" style="background:linear-gradient(225deg,rgba(184,51,31,.28),transparent 60%);mix-blend-mode:color"></div>
+  <div class="shade" style="background:linear-gradient(180deg,rgba(6,9,11,.62) 0%,rgba(6,9,11,.10) 24%,transparent 44%,rgba(6,9,11,.74) 66%,#06090b 92%)"></div>
+  <div style="position:absolute;right:66px;top:440px;z-index:7;transform:rotate(17deg)">
+    <div style="position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);width:140px;height:28px;border-radius:50%;
+                background:radial-gradient(ellipse at center,rgba(0,0,0,.8),transparent 70%);filter:blur(5px)"></div>
+    <svg width="142" height="142" viewBox="-60 -60 120 120" style="filter:drop-shadow(0 12px 20px rgba(0,0,0,.8))">
+      <polygon points="0,-24 0,-50 43.3,-25 43.3,25 21,12" fill="#c9451c" stroke="#ffcfa2" stroke-width="1.6"/>
+      <polygon points="21,12 43.3,25 0,50 -43.3,25 -21,12" fill="#5a1a0b" stroke="#ffcfa2" stroke-width="1.6"/>
+      <polygon points="-21,12 -43.3,25 -43.3,-25 0,-50 0,-24" fill="#8c2c12" stroke="#ffcfa2" stroke-width="1.6"/>
+      <polygon points="0,-24 21,12 -21,12" fill="#ffd7a6" stroke="#ffeeda" stroke-width="1.8"/>
+      <polygon points="0,-50 43.3,-25 43.3,25 0,50 -43.3,25 -43.3,-25" fill="none" stroke="#ffe0bb" stroke-width="2.6"/>
+      <text x="0" y="7" font-size="23" fill="#3d0d05" text-anchor="middle" class="cz" font-weight="900">20</text>
+    </svg>
+  </div>
+  <div class="body" style="top:620px">
+    <div class="panel" style="border-color:#4a5a68">
+      <div class="pt" style="color:#9cc4f0">◆ The Perfect Parry</div>
+      <p style="margin:0">Steel catches steel. When <b class="hb">both dice show the same number</b>, the blow is
+        turned — no damage, no effect — and initiative <b class="hb">snaps to the defender</b>, whatever the
+        enemy had banked. Against a boss, their <b class="hb">guard shatters outright</b>.</p>
+    </div>
+    <h3 class="sec">Openings</h3>
+    <p>A miss is never wasted. The foe is left open by the effort of blocking and takes a penalty to its
+      defense equal to your attack modifier. That <b class="hl">Setup</b> lasts only until the next action is
+      taken — used or not. Strike into the gap while it's there.</p>
+    <h3 class="sec">Movement</h3>
+    <p>You move once each turn for free. Moving again demands an <b class="hl">Athletics test of 16</b> — and
+      success hands an extra action to the opposition. Driven into stone, you take <b class="hl">1 Grit per
+      10 ft</b> you could not travel.</p>
+  </div>
+  <div class="folio fl-l">4</div><div class="folio fl-r">The Opposed Roll</div>
+</div><div class="spine"></div></div>
+  <div class="face back" data-page="8"><div class="pg">
+  <div class="art" data-bgi="gold-duelist.jpg" style="background-size:816px 1197px;background-position:0 -20px"></div>
+  <div class="shade" style="background:linear-gradient(180deg,rgba(6,9,11,.55) 0%,rgba(6,9,11,.90) 26%,#06090b 40%,#06090b 100%)"></div>
+  <div class="body" style="top:250px">
+    <div class="kicker">Chapter III</div>
+    <h2 class="ch" style="margin-top:8px;font-size:40px">Maneuvers</h2>
+    <div class="fl"><i></i><b>◆</b><i></i></div>
+    <p class="lead" style="margin-bottom:18px">Points are yours to spend. Take damage — or take the fight.</p>
+
+    <div class="two">
+      <div>
+        <h3 class="sec" style="margin-top:0">Melee</h3>
+        <div class="row"><span class="cost">1</span><div><b>Strike</b> — 1 Grit.</div></div>
+        <div class="row"><span class="cost">1</span><div><b>Shove</b> — move them 5 ft. <em>+5 ft per Str.</em></div></div>
+        <div class="row"><span class="cost">1</span><div><b>Opening</b> — arm a −2 Setup. <em>−1 more per Dex.</em></div></div>
+        <div class="row"><span class="cost">1</span><div><b>Feint</b> — your next attack on them has advantage.</div></div>
+        <div class="row"><span class="cost">2</span><div><b>Disarm</b> — their weapon drops; an action to recover.</div></div>
+        <div class="row"><span class="cost">2</span><div><b>Trip</b> — knock them prone.</div></div>
+        <div class="row"><span class="cost">2</span><div><b>Drive Back</b> — 10 ft. <em>+5 ft per Str.</em></div></div>
+        <div class="row"><span class="cost">2</span><div><b>Sunder</b> — they lose 1 Poise.</div></div>
+        <div class="row"><span class="cost">2</span><div><b>Rally</b> — you or an ally clears 1 Grit or gains a Mana. <em>+1 per Cha.</em></div></div>
+        <div class="row"><span class="cost">3</span><div><b>Wound</b> — inflict a Wound; you name its effect.</div></div>
+      </div>
+      <div>
+        <h3 class="sec" style="margin-top:0">Ranged</h3>
+        <div class="row"><span class="cost">1</span><div><b>Strike</b> — 1 Grit.</div></div>
+        <div class="row"><span class="cost">1</span><div><b>Suppress</b> — −2 on their next roll if they move. <em>−1 more per Awa.</em></div></div>
+        <div class="row"><span class="cost">1</span><div><b>Mark</b> — arm a Setup. <em>−1 more per Dex.</em></div></div>
+        <div class="row"><span class="cost">2</span><div><b>Disarm</b> — their weapon drops. <em>5 ft per Dex.</em></div></div>
+        <div class="row"><span class="cost">2</span><div><b>Sunder</b> — they lose 1 Poise.</div></div>
+        <div class="row"><span class="cost">2</span><div><b>Trip</b> — knock them prone.</div></div>
+        <div class="row"><span class="cost">2</span><div><b>Knockback</b> — thrown back 10 ft. <em>+5 ft per Str.</em></div></div>
+        <div class="row"><span class="cost">2</span><div><b>Rally</b> — clear 1 Grit or gain a Mana. <em>+1 per Cha.</em></div></div>
+        <div class="row"><span class="cost">3</span><div><b>Wound</b> — inflict a Wound; you name its effect.</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="folio fl-l">III · Maneuvers</div><div class="folio fl-r">5</div>
+</div><div class="spine"></div></div>
+</div>
+<div class="leaf" data-leaf="4">
+  <div class="face front" data-page="9"><div class="pg">
+  <div class="art" data-bgi="ember-knight.jpg" style="background-size:1160px 1680px;background-position:-10px -24px"></div>
+  <div class="shade sh-col"></div>
+  <div class="shade" style="background:linear-gradient(180deg,rgba(6,9,11,.55),transparent 22%,transparent 72%,rgba(6,9,11,.75) 100%)"></div>
+  <div class="body" style="top:88px;right:300px">
+    <div class="kicker">Chapter IV</div>
+    <h2 class="ch" style="margin-top:8px;font-size:40px">Grit &amp;<br>Wounds</h2>
+    <div class="fl"><i></i><b>◆</b><i></i></div>
+
+    <h3 class="sec">Grit</h3>
+    <p>Grit is your body and your nerve both — a track of <b class="hl">5 + Willpower</b>.
+      Fill it and you are down, and must make a <b class="hl">Death Move</b> at once.</p>
+    <div class="pips"><i class="pip on"></i><i class="pip on"></i><i class="pip on"></i><i class="pip on"></i><i class="pip"></i><i class="pip"></i></div>
+
+    <h3 class="sec">Armor Slots</h3>
+    <p>Armor and shields grant Slots. Spend one <b class="hl">reactively</b> to reduce an incoming
+      injury by one tier. They return on rest and repair.</p>
+    <div class="pips"><i class="pip st"></i><i class="pip st"></i><i class="pip"></i></div>
+
+    <h3 class="sec">Wounds</h3>
+    <p>Wounds are harm that lingers. Each one you carry <b class="hl">lowers your maximum Grit by 1</b>
+      until it is treated — on top of whatever it does to your body.</p>
+    <div class="panel" style="margin-top:16px">
+      <div class="pt">◆ Bleeding</div>
+      <p style="margin:0;font-size:13.5px">Lose 1 Grit at the start of each of your turns until treated
+        (DC 16 Intelligence).</p>
+    </div>
+  </div>
+  <div class="folio fl-l">IV · Grit &amp; Wounds</div><div class="folio fl-r">6</div>
+</div><div class="spine"></div></div>
+  <div class="face back" data-page="10"><div class="pg">
+  <div class="art" data-bgi="frost-giant.jpg" style="background-size:1010px 1430px;background-position:-98px 0"></div>
+  <div class="shade sh-bottom"></div>
+  <div class="body" style="top:486px">
+    <div class="kicker">Chapter V</div>
+    <h2 class="ch" style="margin-top:8px;font-size:40px">Poise</h2>
+    <div class="fl"><i></i><b>◆</b><i></i></div>
+    <p class="lead">Menacing things do not die by attrition. They die when their guard finally breaks.</p>
+    <p>A boss carries a <b class="hl">Poise Gauge</b>. Every successful attack wears it down by
+      <b class="hl">1</b>, and the <b class="hl">Sunder</b> maneuver strips it directly. Armor never
+      saves the guard — a blow soaked by Armor Slots <b class="hl">still depletes Poise</b>. Let up and
+      they recover: the gauge <b class="hl">regains 1</b> each time initiative returns to them.</p>
+    <div class="panel" style="border-color:#4a5a68">
+      <div class="pt" style="color:#9cc4f0">◆ Staggered</div>
+      <p style="margin:0">When the gauge empties the guard breaks. The boss is staggered until its next
+        turn and must spend that <b class="hb">entire turn recovering</b>. While staggered it takes
+        <b class="hb">double damage</b> and <b class="hb">cannot spend Armor Slots</b>. Break the giant —
+        then end it before it stands.</p>
+    </div>
+    <p style="text-align:center;color:var(--faint);font-style:italic;font-size:13px;margin-top:12px">
+      A Perfect Parry against a boss shatters the guard outright.</p>
+  </div>
+  <div class="folio fl-l">V · Poise</div><div class="folio fl-r">7</div>
+</div><div class="spine"></div></div>
+</div>
+<div class="leaf" data-leaf="5">
+  <div class="face front" data-page="11"><div class="pg">
+  <div class="art" data-bgi="lantern-knight.jpg" style="background-size:900px 1237px;background-position:-60px -60px"></div>
+  <div class="shade sh-bottom"></div>
+  <div class="body" style="top:520px">
+    <div class="kicker">Chapter VI</div>
+    <h2 class="ch" style="margin-top:8px;font-size:40px">Mana</h2>
+    <div class="fl"><i></i><b>◆</b><i></i></div>
+    <p class="lead">Every character carries Mana. Casters simply know deeper things to do with it.</p>
+    <p>Whenever you roll an <b class="hl">even number</b>, you gain <b class="hl">1 Mana</b>. Fortune
+      accrues to the bold — and the same die that decides your blow decides whether the moment stays yours.</p>
+    <table style="margin-top:12px">
+      <thead><tr><th style="width:60px">Cost</th><th>Available to everyone</th></tr></thead>
+      <tr><td class="c">1</td><td><b>Assist</b> — an ally in reach gains advantage on an action roll you could plausibly aid.</td></tr>
+      <tr><td class="c">3</td><td><b>Tag Team</b> — you and an ally act as one. Both roll; the higher result applies to both. If it's an attack, it resolves one tier higher for maneuver points.</td></tr>
+    </table>
+    <div class="panel">
+      <div class="pt">◆ Casting</div>
+      <p style="margin:0">You may cast with a <b class="hl">free hand</b>, or while holding a Focus or Bound
+        Sigil. Pour up to <b class="hl">3 Mana</b> into a spell — each grants <b class="hl">+1 to its attack
+        value</b>. On a hit, spend the margin's points on your domain's effects. A domain occupies a
+        <b class="hl">Trait slot</b>; you may change which line you channel at a rest.</p>
+    </div>
+  </div>
+  <div class="folio fl-l">VI · Mana</div><div class="folio fl-r">8</div>
+</div><div class="spine"></div></div>
+  <div class="face back" data-page="12"><div class="pg">
+  <div class="art" data-bgi="spectral-skull.jpg" style="background-size:816px 1176px;background-position:0 -40px;opacity:.42"></div>
+  <div class="shade" style="background:linear-gradient(180deg,#06090b 0%,rgba(6,9,11,.86) 30%,rgba(6,9,11,.90) 100%)"></div>
+  <div class="body" style="top:74px">
+    <div class="kicker">Chapter VI</div>
+    <h2 class="ch" style="margin-top:6px;font-size:34px">The Domains</h2>
+  </div>
+  <div class="body" style="top:172px">
+    <div class="two">
+      <div>
+        <h3 class="sec" style="margin-top:0">Elemental · Fire</h3>
+        <div class="row"><span class="cost">1</span><div><b>Burns</b> — 1 Grit; 2 instead if already In Flames.</div></div>
+        <div class="row"><span class="cost">2</span><div><b>Inferno</b> — In Flames for turns equal to Int.</div></div>
+        <div class="row"><span class="cost">3</span><div><b>Fire Ball</b> — 1 Grit to all within 5 ft.</div></div>
+        <h3 class="sec">Elemental · Water</h3>
+        <div class="row"><span class="cost">1</span><div><b>Splash</b> — 1 Grit; target Soaked.</div></div>
+        <div class="row"><span class="cost">2</span><div><b>Flash Freeze</b> — rooted unless DC 16 Str.</div></div>
+        <div class="row"><span class="cost">3</span><div><b>Oasis</b> — remove Grit equal to Int, shared.</div></div>
+        <h3 class="sec">Elemental · Earth</h3>
+        <div class="row"><span class="cost">1</span><div><b>Crush</b> — 1 Grit; movement halved.</div></div>
+        <div class="row"><span class="cost">2</span><div><b>Stone Wall</b> — double Def vs the next attack.</div></div>
+        <div class="row"><span class="cost">3</span><div><b>Reshape</b> — move all within 20 ft.</div></div>
+        <h3 class="sec">Elemental · Air</h3>
+        <div class="row"><span class="cost">1</span><div><b>Gust</b> — 1 Grit; you or an ally moves 5 ft.</div></div>
+        <div class="row"><span class="cost">2</span><div><b>Wind Tunnel</b> — 2 Grit, ignores cover.</div></div>
+        <div class="row"><span class="cost">3</span><div><b>Jet</b> — move double your speed, any direction.</div></div>
+      </div>
+      <div>
+        <h3 class="sec" style="margin-top:0">Faithful · Light's Anchor</h3>
+        <div class="row"><span class="cost">1</span><div><b>Blessing</b> — clear 1 Grit or a condition.</div></div>
+        <div class="row"><span class="cost">2</span><div><b>Shielded by Faith</b> — attacks at disadvantage.</div></div>
+        <div class="row"><span class="cost">3</span><div><b>Soul Tether</b> — a downing blow is negated.</div></div>
+        <h3 class="sec">Faithful · Light's Warrior</h3>
+        <div class="row"><span class="cost">1</span><div><b>Grace</b> — 1 Grit; +2 to your next defense.</div></div>
+        <div class="row"><span class="cost">2</span><div><b>Radiant Brand</b> — your attacks strip +1 Poise.</div></div>
+        <div class="row"><span class="cost">3</span><div><b>Judgment</b> — 1 Grit in 10 ft; allies clear 1.</div></div>
+        <h3 class="sec">Hexcraft · Rot</h3>
+        <div class="row"><span class="cost">1</span><div><b>Wither</b> — 1 Grit; they can't regain Grit.</div></div>
+        <div class="row"><span class="cost">2</span><div><b>Festering</b> — next Wound costs 2 max Grit.</div></div>
+        <div class="row"><span class="cost">3</span><div><b>Contagion</b> — Plagued; harm spreads 10 ft.</div></div>
+        <h3 class="sec">The Grave · Necromancy</h3>
+        <div class="row"><span class="cost">1</span><div><b>Leech</b> — 1 Grit; you clear 1.</div></div>
+        <div class="row"><span class="cost">3</span><div><b>Grave Pact</b> — when downed, held at 1 Grit.</div></div>
+        <h3 class="sec">Dread · Terror</h3>
+        <div class="row"><span class="cost">1</span><div><b>Whisper</b> — 1 Grit; arm a −2 Setup.</div></div>
+        <div class="row"><span class="cost">2</span><div><b>Panic</b> — they attack the nearest creature.</div></div>
+        <div class="row"><span class="cost">3</span><div><b>Unmaking</b> — strip Poise equal to Int.</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="folio fl-l">VI · Magic</div><div class="folio fl-r">9</div>
+</div><div class="spine"></div></div>
+</div>
+<div class="leaf" data-leaf="6">
+  <div class="face front" data-page="13"><div class="pg">
+  <div class="art" data-bgi="throne-king.jpg" style="background-size:1100px 1100px;background-position:-140px -40px;opacity:.38"></div>
+  <div class="shade" style="background:linear-gradient(180deg,#06090b 0%,rgba(6,9,11,.88) 26%,rgba(6,9,11,.92) 100%)"></div>
+  <div class="body" style="top:74px">
+    <div class="kicker" style="text-align:right">Chapter VI</div>
+    <div style="text-align:right;font-family:'Cinzel',Georgia,serif;font-size:34px;
+      letter-spacing:.13em;text-transform:uppercase;color:#6a5b48;margin-top:6px">Continued</div>
+  </div>
+  <div class="body" style="top:172px">
+    <div class="two">
+      <div>
+        <h3 class="sec" style="margin-top:0">Voidwalker · Warp</h3>
+        <div class="row"><span class="cost">1</span><div><b>Slip</b> — 1 Grit; move 10 ft freely.</div></div>
+        <div class="row"><span class="cost">2</span><div><b>Rewind</b> — keep initiative that would flip.</div></div>
+        <h3 class="sec">Emberforge · Temper</h3>
+        <div class="row"><span class="cost">1</span><div><b>Sear</b> — 1 Grit, unstoppable by Armor.</div></div>
+        <div class="row"><span class="cost">2</span><div><b>Reforge</b> — restore Armor Slots equal to Int.</div></div>
+        <div class="row"><span class="cost">3</span><div><b>Warbrand</b> — ally gains +1 Atk; a maneuver costs 1 less.</div></div>
+        <h3 class="sec">Umbral · Veil</h3>
+        <div class="row"><span class="cost">1</span><div><b>Gloom</b> — 1 Grit; their next attack at disadvantage.</div></div>
+        <div class="row"><span class="cost">2</span><div><b>Shroud</b> — you or an ally moves full speed, freely.</div></div>
+        <div class="row"><span class="cost">3</span><div><b>Blink</b> — teleport 10 ft; arm a Setup on arrival.</div></div>
+        <h3 class="sec">Primal · Beast Aspect</h3>
+        <div class="row"><span class="cost">1</span><div><b>Rend</b> — 1 Grit; in melee, strip 1 Poise.</div></div>
+        <div class="row"><span class="cost">2</span><div><b>Aspect of the Beast</b> — speed and +1 Atk for the scene.</div></div>
+        <div class="row"><span class="cost">3</span><div><b>Feral Surge</b> — free melee attack on all in reach.</div></div>
+      </div>
+      <div>
+        <h3 class="sec" style="margin-top:0">Primal · Wildgrowth</h3>
+        <div class="row"><span class="cost">1</span><div><b>Thorns</b> — 1 Grit; the next to approach takes 1.</div></div>
+        <div class="row"><span class="cost">2</span><div><b>Snare</b> — Restrained until DC 16 Strength.</div></div>
+        <div class="row"><span class="cost">3</span><div><b>Overgrowth</b> — 20 ft of cover and rough ground.</div></div>
+        <h3 class="sec">Primal · Call of the Pack</h3>
+        <div class="row"><span class="cost">1</span><div><b>Harry</b> — 1 Grit; arm a −2 Setup.</div></div>
+        <div class="row"><span class="cost">3</span><div><b>Stampede</b> — a 20 ft line, 1 Grit, driven back 10 ft.</div></div>
+        <h3 class="sec">Resonance · Dissonance</h3>
+        <div class="row"><span class="cost">1</span><div><b>Shriek</b> — 1 Grit; −1 to their next attack.</div></div>
+        <div class="row"><span class="cost">2</span><div><b>Shatter</b> — 2 Grit; destroy an Armor Slot.</div></div>
+        <div class="row"><span class="cost">3</span><div><b>Cacophony</b> — 1 Grit in 10 ft; −2 to their attacks.</div></div>
+        <h3 class="sec">Resonance · Harmony</h3>
+        <div class="row"><span class="cost">1</span><div><b>Refrain</b> — 1 Grit; an ally gains 1 Mana.</div></div>
+        <div class="row"><span class="cost">2</span><div><b>Anthem</b> — allies gain +1 to their next roll.</div></div>
+        <div class="row"><span class="cost">3</span><div><b>Crescendo</b> — allies' next hits gain a maneuver point.</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="folio fl-l">10</div><div class="folio fl-r">The Domains</div>
+</div><div class="spine"></div></div>
+  <div class="face back" data-page="14"><div class="pg">
+  <div class="art" data-bgi="sky-champion.jpg" style="background-size:900px 1470px;background-position:-42px -300px"></div>
+  <div class="shade sh-bottom"></div>
+  <div class="body" style="top:420px">
+    <div class="kicker">Chapter VII</div>
+    <h2 class="ch" style="margin-top:8px;font-size:40px">Your Character</h2>
+    <div class="fl"><i></i><b>◆</b><i></i></div>
+    <p>You begin with <b class="hl">five points</b> to spread across six attributes. None may exceed
+      <b class="hl">3</b> at level one. Each point grants +1 to rolls using it.</p>
+    <table>
+      <thead><tr><th style="width:130px">Attribute</th><th>What it governs</th></tr></thead>
+      <tr><td class="c" style="width:130px">Strength</td><td>Heavy &amp; Medium weapons · +5 ft to Shove and Drive Back</td></tr>
+      <tr><td class="c">Dexterity</td><td>Light &amp; Medium weapons · +5 ft movement · sharper Openings and Disarms</td></tr>
+      <tr><td class="c">Intelligence</td><td>+1 Expertise · scales most spell effects</td></tr>
+      <tr><td class="c">Willpower</td><td>+1 Grit <em>(Grit begins at 5)</em></td></tr>
+      <tr><td class="c">Awareness</td><td>Ranged weapons</td></tr>
+      <tr><td class="c">Charisma</td><td>+1 Grit or Mana restored by Rally</td></tr>
+    </table>
+    <div class="panel">
+      <div class="pt">◆ Traits</div>
+      <p style="margin:0">Two Traits are active at level one. You learn one more each level, and may swap
+        your active Traits at a rest. At levels <b class="hl">3, 6 and 9</b> you gain another slot.
+        A <b class="hl">magic domain occupies a slot</b> like any Trait.</p>
+    </div>
+  </div>
+  <div class="folio fl-l">VII · Your Character</div><div class="folio fl-r">11</div>
+</div><div class="spine"></div></div>
+</div>
+<div class="leaf" data-leaf="7">
+  <div class="face front" data-page="15"><div class="pg">
+  <div class="art" data-bgi="black-gold-knight.jpg" style="background-size:816px 1172px;background-position:0 -60px;opacity:.5"></div>
+  <div class="shade" style="background:linear-gradient(180deg,#06090b 0%,rgba(6,9,11,.84) 24%,rgba(6,9,11,.90) 100%)"></div>
+  <div class="body" style="top:74px">
+    <h2 class="ch" style="font-size:32px">Traits</h2>
+    <div class="two" style="margin-top:18px">
+      <div>
+        <h3 class="sec" style="margin-top:0">Aggression</h3>
+        <p style="font-size:13px"><b class="hl">Guardbreaker</b> — hits dealing 3+ Grit strip an extra Poise; so does forced movement dealing 3+.</p>
+        <p style="font-size:13px"><b class="hl">Bloodletter</b> — the Wound maneuver costs 2 instead of 3.</p>
+        <p style="font-size:13px"><b class="hl">Overwhelm</b> — once per scene, spend a Mana: your next attack strips double Poise and can't be parried.</p>
+        <h3 class="sec">Defense</h3>
+        <p style="font-size:13px"><b class="hl">Duelist's Eye</b> — your defense die counts as one higher or lower for a Perfect Parry.</p>
+        <p style="font-size:13px"><b class="hl">Ironclad</b> — +1 Armor Slot, and recover one on every rest.</p>
+        <p style="font-size:13px"><b class="hl">Bulwark</b> — with a shield, allies in reach gain +1 Def.</p>
+        <h3 class="sec">Tempo</h3>
+        <p style="font-size:13px"><b class="hl">Battle Trance</b> — once per scene, refuse an initiative flip.</p>
+        <p style="font-size:13px"><b class="hl">Momentum</b> — your first attack after initiative shifts is at advantage.</p>
+      </div>
+      <div>
+        <h3 class="sec" style="margin-top:0">Command</h3>
+        <p style="font-size:13px"><b class="hl">Field Medic</b> — treat a Wound as an action, once a turn; Rally also clears a Wound.</p>
+        <p style="font-size:13px"><b class="hl">Warleader</b> — once per scene, arm a Setup on every enemy within 30 ft.</p>
+        <p style="font-size:13px"><b class="hl">Inspiring Presence</b> — Rally reaches one more ally.</p>
+        <p style="font-size:13px"><b class="hl">Coordinated Strike</b> — +1 to attacks against a target already Set up.</p>
+        <h3 class="sec">Survivor</h3>
+        <p style="font-size:13px"><b class="hl">Hardy</b> — +2 maximum Grit.</p>
+        <p style="font-size:13px"><b class="hl">Second Wind</b> — once per turn, spend a Mana to regain 1 Grit.</p>
+        <p style="font-size:13px"><b class="hl">Adrenaline</b> — at half Grit or below, attack with advantage.</p>
+        <p style="font-size:13px"><b class="hl">Undying</b> — once per rest, refuse a Death Move and stand at 1 Grit.</p>
+      </div>
+    </div>
+  </div>
+  <div class="folio fl-l">12</div><div class="folio fl-r">Traits</div>
+</div><div class="spine"></div></div>
+  <div class="face back" data-page="16"><div class="pg">
+  <div class="art" data-bgi="crown-tyrant.jpg" style="background-size:900px 1300px;background-position:-40px -120px;opacity:.45"></div>
+  <div class="shade" style="background:linear-gradient(180deg,#06090b 0%,rgba(6,9,11,.86) 22%,rgba(6,9,11,.92) 100%)"></div>
+  <div class="body" style="top:74px">
+    <div class="kicker">Chapter VIII</div>
+    <h2 class="ch" style="margin-top:6px;font-size:34px">Arms</h2>
+    <p style="font-size:13px;margin-top:10px">Your weapon is your moveset. Anyone may swing it — only the
+      trained unlock its <em>(Expertise)</em> verb.</p>
+    <table style="margin-top:6px">
+      <thead><tr><th>Light</th><th style="width:96px">Atk / Def</th><th>Expertise</th></tr></thead>
+      <tr><td><b>Dagger</b></td><td class="c" style="width:96px">+1 / +1</td><td>Opening — a hit arms a Setup</td></tr>
+      <tr><td><b>Rapier</b></td><td class="c">+1 / +2</td><td>Masterful Guard — widen your parry window</td></tr>
+      <tr><td><b>Paring Blade</b></td><td class="c">+1 / +1</td><td>Pairing — add its stats to your primary</td></tr>
+      <tr><td><b>Hand Axe</b></td><td class="c">+2 / +0</td><td>At the Ready — free draw; throws Set up</td></tr>
+      <tr><td><b>Catalyst</b></td><td class="c">+0 / +1</td><td>Resonant Core — 3 Mana spells gain +1 more</td></tr>
+      <tr><td><b>Shortbow</b></td><td class="c">+2 / +0</td><td>Swift Quiver — ignore Reload</td></tr>
+    </table>
+    <table>
+      <thead><tr><th>Medium</th><th style="width:96px">Atk / Def</th><th>Expertise</th></tr></thead>
+      <tr><td><b>Shortsword</b></td><td class="c" style="width:96px">+2 / +2</td><td>Versatile — shift Aggressive or Defensive</td></tr>
+      <tr><td><b>Mace</b></td><td class="c">+2 / +1</td><td>Guard Break — 2+ Grit gives them disadvantage</td></tr>
+      <tr><td><b>Spear</b></td><td class="c">+2 / +2</td><td>Holding Ground — closing on you is a Setup</td></tr>
+      <tr><td><b>Saber</b></td><td class="c">+2 / +2</td><td>Redirect — a good defense arms a Setup</td></tr>
+      <tr><td><b>Warstaff</b></td><td class="c">+2 / +2</td><td>Channel — a landed hit regains 1 Mana</td></tr>
+      <tr><td><b>Flail</b></td><td class="c">+2 / +0</td><td>Entangle — Disarm for a single point</td></tr>
+      <tr><td><b>Gauntlets</b></td><td class="c">+1 / +1</td><td>Clinch — gain the Grapple maneuver</td></tr>
+      <tr><td><b>Longbow</b></td><td class="c">+3 / +0</td><td>Aim — a free aim each turn</td></tr>
+    </table>
+    <table>
+      <thead><tr><th>Heavy</th><th style="width:96px">Atk / Def</th><th>Expertise</th></tr></thead>
+      <tr><td><b>Longsword</b></td><td class="c" style="width:96px">+3 / +1</td><td>Redouble — spend Mana to swing again</td></tr>
+      <tr><td><b>Warhammer</b></td><td class="c">+4 / −2</td><td>Smash — deny their Armor Slots</td></tr>
+      <tr><td><b>Poleaxe</b></td><td class="c">+3 / +1</td><td>Hook — Setup or prone</td></tr>
+      <tr><td><b>Battleaxe</b></td><td class="c">+3 / +0</td><td>Rend — 2 points for a Bleeding Wound</td></tr>
+      <tr><td><b>Greatsword</b></td><td class="c">+4 / −2</td><td>Turn the Blade — parry with your Atk</td></tr>
+      <tr><td><b>Crossbow</b></td><td class="c">+4 / +0</td><td>Braced Shot — no Reload if you stand fast</td></tr>
+    </table>
+  </div>
+  <div class="folio fl-l">VIII · Arms</div><div class="folio fl-r">13</div>
+</div><div class="spine"></div></div>
+</div>
+<div class="leaf" data-leaf="8">
+  <div class="face front" data-page="17"><div class="pg">
+  <div class="art" data-bgi="crossbowman.jpg" style="background-size:1160px 1547px;background-position:-40px -46px"></div>
+  <div class="shade sh-col"></div>
+  <div class="shade" style="background:linear-gradient(180deg,rgba(6,9,11,.60),transparent 20%,transparent 70%,rgba(6,9,11,.80) 100%)"></div>
+  <div class="body" style="top:84px;right:296px">
+    <div class="kicker">Chapter VIII</div>
+    <h2 class="ch" style="font-size:34px;margin-top:8px">Armor</h2>
+    <div class="fl"><i></i><b>◆</b><i></i></div>
+
+    <p style="font-size:13.5px">Armor hands you <b class="hl">Slots</b> — the only thing in Parry
+      that lets you refuse a blow after you have already lost the exchange.</p>
+
+    <h3 class="sec">Armor Slots</h3>
+    <p style="font-size:13.5px">Spend one to <b class="hl">step an injury down one tier</b>: 3 Grit
+      becomes 2, 2 becomes 1, 1 becomes nothing. Declare it after you see the margin. Slots return
+      when you <b class="hl">Repair</b> at a rest.</p>
+    <div class="pips"><i class="pip st"></i><i class="pip st"></i><i class="pip"></i></div>
+    <p style="font-size:12.5px;font-style:italic;color:var(--faint);margin-top:6px">
+      Slots never save a boss's guard — a soaked blow still costs it Poise.</p>
+
+    <h3 class="sec">Shields</h3>
+    <table>
+      <thead><tr><th>Shield</th><th style="width:46px">Def</th><th style="width:52px">Slots</th></tr></thead>
+      <tr><td><b>Buckler</b> <em>light, no penalty</em></td><td class="c" style="width:46px">+1</td><td class="c" style="width:52px">1</td></tr>
+      <tr><td><b>Heater</b> <em>−5 ft</em></td><td class="c">+2</td><td class="c">2</td></tr>
+      <tr><td><b>Pavise</b> <em>−10 ft</em></td><td class="c">+3</td><td class="c">3</td></tr>
+    </table>
+
+    <h3 class="sec">Worn Armor</h3>
+    <table>
+      <thead><tr><th>Armor</th><th style="width:46px">Atk</th><th style="width:52px">Slots</th></tr></thead>
+      <tr><td><b>Padded Leather</b></td><td class="c" style="width:46px">+0</td><td class="c" style="width:52px">1</td></tr>
+      <tr><td><b>Chainmail</b> <em>trained: no penalty</em></td><td class="c">−1</td><td class="c">2</td></tr>
+      <tr><td><b>Platemail</b> <em>trained: −1</em></td><td class="c">−2</td><td class="c">3</td></tr>
+    </table>
+    <p style="font-size:12.5px;font-style:italic;color:var(--faint);margin-top:8px">
+      The penalty is to <em class="t">attack</em>, never defense. Heavy armor makes you harder to
+      finish and slower to finish anything.</p>
+  </div>
+  <div class="folio fl-l">VIII · Armor</div><div class="folio fl-r">14</div>
+</div><div class="spine"></div></div>
+  <div class="face back" data-page="18"><div class="pg">
+  <div class="art" data-bgi="axeman.jpg" style="background-size:1300px 1463px;background-position:-307px -73px"></div>
+  <div class="shade sh-col-r"></div>
+  <div class="shade" style="background:linear-gradient(180deg,rgba(6,9,11,.60),transparent 20%,transparent 68%,rgba(6,9,11,.82) 100%)"></div>
+  <div class="body" style="top:84px;left:296px;right:64px">
+    <div class="kicker">Chapter IX</div>
+    <h2 class="ch" style="font-size:34px;margin-top:8px">Rest</h2>
+    <div class="fl"><i></i><b>◆</b><i></i></div>
+
+    <p style="font-size:13.5px">A rest is eight hours off your feet somewhere you can afford to
+      close your eyes. There is no short rest and no free healing between fights — what you spend
+      in a fight, you carry until you stop.</p>
+
+    <div class="panel" style="margin-top:14px">
+      <div class="pt">◆ Two Actions</div>
+      <p style="margin:0;font-size:13px">Each character chooses <b class="hl">two</b> of the
+        following. You may not take the same one twice.</p>
+    </div>
+
+    <table>
+      <tr><td class="c" style="width:92px">Recover</td><td>Regain all Grit.</td></tr>
+      <tr><td class="c">Treat</td><td>Clear all Wounds you are carrying.</td></tr>
+      <tr><td class="c">Repair</td><td>Restore every Armor Slot.</td></tr>
+      <tr><td class="c">Prepare</td><td>Regain Mana equal to your Intelligence.</td></tr>
+      <tr><td class="c">Project</td><td>Pursue an expertise, a craft, or a lead.</td></tr>
+      <tr><td class="c">On Watch</td><td>Stand guard while the others sleep.</td></tr>
+    </table>
+
+    <h3 class="sec">What Changes</h3>
+    <p style="font-size:13.5px">A rest is also when the shape of your character can shift. You may
+      <b class="hl">swap your active Traits</b> for any you have learned, and a caster may
+      <b class="hl">change the subsection</b> of their domain — a Fire mage settles into Water, a
+      Grave-caller turns toward Dread. Your kit is a decision you re-make, not a cage.</p>
+
+    <div class="panel" style="border-color:#5a3a2a;margin-top:16px">
+      <div class="pt">◆ The Cost of Sleeping</div>
+      <p style="margin:0;font-size:13px">When the party rests, the Storyteller gains
+        <b class="hl">1d4 + the number of players</b> in Fear. Rest is never free — it is a
+        trade. You wake up whole, and something out there woke up first.</p>
+    </div>
+    <p style="font-size:12.5px;font-style:italic;color:var(--faint);margin-top:14px">
+      Which is the real question of a Parry campaign: not <em class="t">can we win this fight</em>,
+      but <em class="t">can we afford to stop</em>.</p>
+  </div>
+  <div class="folio fl-l">15</div><div class="folio fl-r">IX · Rest</div>
+</div><div class="spine"></div></div>
+</div>
+<div class="leaf" data-leaf="9">
+  <div class="face front" data-page="19"><div class="pg">
+  <div class="art" data-bgi="flail-lord.jpg" style="background-size:1180px 1286px;background-position:-190px -60px;opacity:.62"></div>
+  <div class="shade" style="background:linear-gradient(180deg,rgba(6,9,11,.92) 0%,rgba(6,9,11,.62) 18%,rgba(6,9,11,.55) 40%,rgba(6,9,11,.88) 68%,#06090b 92%)"></div>
+  <div class="shade vig"></div>
+  <div class="body" style="top:78px;left:64px;right:64px">
+    <div class="kicker">Chapter IX</div>
+    <h2 class="ch" style="font-size:34px;margin-top:8px">Death Moves</h2>
+    <div class="fl"><i></i><b>◆</b><i></i></div>
+
+    <p class="lead" style="margin-bottom:14px">Fill your Grit track and you are <b class="hl">down</b>.
+      Not dead — down. What happens next is yours to choose, immediately, in front of everyone.</p>
+
+    <p style="font-size:13.5px">You do not lie there rolling saves while the table moves on. You
+      pick one of three, and you say it out loud.</p>
+
+    <div class="panel" style="margin-top:16px">
+      <div class="pt">◆ Blaze of Glory</div>
+      <p style="margin:0;font-size:13px">Take one final action. It <b class="hl">succeeds
+        automatically</b> and at the greatest margin the fiction allows — 3 points, spent however
+        you like. Then your character <b class="hl">dies</b>. Describe it. The table will remember it.</p>
+    </div>
+
+    <div class="panel" style="border-color:#4a5a68">
+      <div class="pt" style="color:#9cc4f0">◆ Risk It All</div>
+      <p style="margin:0 0 8px;font-size:13px">Roll a d20 against your <b class="hb">Willpower + 10</b>.</p>
+      <div class="row" style="font-size:13px"><span class="cost" style="background:radial-gradient(circle at 34% 28%,#a9c9ea,#4a6b8c);border-color:#cfe2f6;color:#0d1218">✦</span>
+        <div><b>Beat it —</b> you rise with Grit equal to the margin you won by, and the fight is
+          still yours.</div></div>
+      <div class="row" style="font-size:13px;margin-bottom:0"><span class="cost" style="background:radial-gradient(circle at 34% 28%,#d98a6a,#8a2f1c);border-color:#e8a98c;color:#120805">✕</span>
+        <div><b>Fail —</b> your character dies where they fell.</div></div>
+    </div>
+
+    <div class="panel">
+      <div class="pt">◆ Avoid Death</div>
+      <p style="margin:0;font-size:13px">You stay alive and you stay down, unconscious until an ally
+        reaches you. But you carry a <b class="hl">permanent Wound</b> of the Storyteller's naming —
+        a hand that no longer closes, a lung that whistles, a name you cannot recall. Your maximum
+        Grit is <b class="hl">reduced by 1 for good</b>. Survival is a purchase, and this is the price.</p>
+    </div>
+
+    <div class="fl" style="margin:22px 120px"><i></i><b>◆</b><i></i></div>
+    <p style="text-align:center;font-style:italic;color:var(--faint);font-size:13px;margin:0">
+      A character who has taken <em class="t">Avoid Death</em> three times has nothing left to
+      spend. The fourth time they go down, they do not get a choice.</p>
+  </div>
+  <div class="folio fl-l">16</div><div class="folio fl-r">IX · Death</div>
+</div><div class="spine"></div></div>
+  <div class="face back" data-page="20"><div class="pg">
+  <div class="art" data-bgi="frost-king.jpg" style="background-size:900px 1313px;background-position:-42px -140px"></div>
+  <div class="shade" style="background:linear-gradient(180deg,rgba(6,9,11,.60) 0%,rgba(6,9,11,.10) 24%,transparent 40%,rgba(6,9,11,.86) 66%,#06090b 90%)"></div>
+  <div class="body" style="top:620px;text-align:center">
+    <div class="kicker">Chapter X</div>
+    <h2 class="ch" style="margin-top:10px">Bestiary</h2>
+    <div class="fl" style="margin:16px 90px"><i></i><b>◆</b><i></i></div>
+    <p class="lead">Two powers tear the region apart. The Crucible burns in righteous light;
+      the Fallen answer from the dark. Between them stand the common folk — and whoever will
+      take up a blade for them.</p>
+  </div>
+  <div class="folio fl-l">X · Bestiary</div><div class="folio fl-r">17</div>
+</div><div class="spine"></div></div>
+</div>
+<div class="leaf" data-leaf="10">
+  <div class="face front" data-page="21"><div class="pg">
+  <div class="art" data-bgi="saffron-champion.jpg" style="background-size:1020px 1279px;background-position:-100px -60px;opacity:.36"></div>
+  <div class="shade" style="background:linear-gradient(180deg,#06090b 0%,rgba(6,9,11,.90) 24%,rgba(6,9,11,.94) 100%)"></div>
+  <div class="body" style="top:74px">
+    <h2 class="ch" style="font-size:34px">The Crucible</h2>
+    <p style="font-size:13.5px;font-style:italic;color:#b9a892;margin-top:8px;line-height:1.55">
+      Zealots and holy men who hold themselves the chosen prophets of divinity. They arrive with
+      banners and offers of salvation; they leave with conscripts, or with ash. To them the common
+      folk are not people but kindling for an ascension they alone will inherit.</p>
+
+    <h3 class="sec">Rank &amp; File</h3>
+    <div class="mob">
+      <div class="n">Common Man's Guard</div>
+      <div class="q">“Bout' as tough as wet cardboard, but annoying enough to slow ya down.”</div>
+      <div class="s">Atk +0 · Def +0 · Grit 2 · 30 ft</div>
+      <div class="d">Shortsword. Conscripted militia in borrowed mail — mostly farmers who were told
+        the alternative was worse.</div>
+    </div>
+    <div class="mob">
+      <div class="n">Petitioners</div>
+      <div class="q">“Bit a grit, bit a trainin'.”</div>
+      <div class="s">Atk +2 · Def +2 · Grit 4 · Armor 2 · 35 ft</div>
+      <div class="d">Shortsword, heater shield and leather — or spear. Believers far enough along the
+        path to be given real steel, and to have stopped asking questions about it.
+        <b class="hl">To Action! (1 Fear):</b> an ally who can hear takes a free action.</div>
+    </div>
+
+    <div class="cre" style="margin-top:26px">
+      <div class="plate">
+        <div class="im" data-bgi="white-duelist.jpg" style="background-size:290px 453px;background-position:-30px -66px"></div>
+        <div class="fade"></div>
+      </div>
+      <div class="info">
+        <div class="nm2">Hollowed Hands<span class="tier">Elite</span></div>
+        <div class="qt">“Followers of promised power. They won't stop for nothin'… though such a
+          sentiment suggests a choice in the matter. Those souls have none.”</div>
+        <div class="line">Atk +7 · Def +3 · Grit 8 · Armor 3 · Poise 4 · 35 ft</div>
+        <div class="txt">What is left when a Petitioner's devotion is finally accepted. The armour is
+          still polished, the footwork still drilled — but nothing looks out through the visor any
+          more. They fight beautifully and without pause, and they do not stop when a limb is gone.</div>
+        <div class="ab"><b>Longsword &amp; Plate.</b> <em>Redouble</em> — a near miss can be spent for a Fear to swing again.</div>
+        <div class="ab"><b>Wound — To Their Knees:</b> a blow of 2 or more Grit also puts the target on the ground.</div>
+      </div>
+    </div>
+  </div>
+  <div class="folio fl-l">18</div><div class="folio fl-r">The Crucible</div>
+</div><div class="spine"></div></div>
+  <div class="face back" data-page="22"><div class="pg">
+  <div class="art" data-bgi="halo-bulwark.jpg" style="background-size:1000px 1305px;background-position:-90px -40px;opacity:.3"></div>
+  <div class="shade" style="background:linear-gradient(180deg,#06090b 0%,rgba(6,9,11,.90) 22%,rgba(6,9,11,.94) 100%)"></div>
+  <div class="body" style="top:70px">
+
+    <div class="cre">
+      <div class="plate">
+        <div class="im" data-bgi="halo-bulwark.jpg" style="background-size:300px 392px;background-position:-34px -40px"></div>
+        <div class="fade"></div>
+      </div>
+      <div class="info">
+        <div class="nm2">Gavels<span class="tier">Elite</span></div>
+        <div class="qt">“Less of a man… and more of a fortress.”</div>
+        <div class="line">Atk +9 · Def +4 · Grit 10 · Armor 5 · Poise 6 · 25 ft</div>
+        <div class="txt">The Crucible's answer to a barred door. A Gavel does not duel — it advances,
+          absorbs, and eventually arrives. Nothing about its approach is quick, and nothing about it
+          can be waited out.</div>
+        <div class="ab"><b>Warhammer, Chainmail &amp; Pavise.</b> Targets gain <b>no Def from shields</b> against it.</div>
+        <div class="ab"><b>Wound — Broken:</b> the target's movement is reduced by 15 ft.</div>
+      </div>
+    </div>
+
+    <div class="cre">
+      <div class="plate">
+        <div class="im" data-bgi="seraph.jpg" style="background-size:340px 434px;background-position:-56px -30px"></div>
+        <div class="fade"></div>
+      </div>
+      <div class="info">
+        <div class="nm2">Faiths<span class="tier">Elite</span></div>
+        <div class="qt">“Hard to be a nonbeliever when faced with something fuelled by such divine
+          righteousness.”</div>
+        <div class="line">Atk +5 · Def +8 · Grit 10 · Armor 5 · Poise 8 · 35 ft, flying</div>
+        <div class="txt">Whether these are truly angels or something the Crucible built and gilded,
+          nobody who has met one has been in a position to argue. They hover just out of reach,
+          radiant and unhurried, and the light they carry is not warm.</div>
+        <div class="ab"><b>Innate claws &amp; chainmail.</b> Extraordinarily hard to land a clean blow upon.</div>
+        <div class="ab"><b>Searing Light (1 Fear):</b> everything within 30 ft tests DC 18 Willpower or is
+          blinded until its next turn, attacking and defending at disadvantage.</div>
+        <div class="ab"><b>Wound — Children of the Innocent:</b> if it did not attack you last turn, your
+          attacks against it are at disadvantage.</div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:6px">
+      <div class="pt">◆ Running the Crucible</div>
+      <p style="margin:0;font-size:13px">They fight in formation and they talk while they do it —
+        offering terms, naming your sins, promising the light. Lean on <b class="hl">Fear</b> for their
+        battlefield commands rather than raw damage; a Crucible fight should feel like being
+        <em class="t">processed</em>, not merely attacked.</p>
+    </div>
+  </div>
+  <div class="folio fl-l">19</div><div class="folio fl-r">The Crucible</div>
+</div><div class="spine"></div></div>
+</div>
+<div class="leaf" data-leaf="11">
+  <div class="face front" data-page="23"><div class="pg">
+  <div class="art" data-bgi="gilded-corpse.jpg" style="background-size:900px 1370px;background-position:-42px -50px"></div>
+  <div class="shade" style="background:linear-gradient(180deg,rgba(6,9,11,.72) 0%,rgba(6,9,11,.10) 22%,transparent 40%,rgba(6,9,11,.88) 62%,#06090b 84%)"></div>
+  <div style="position:absolute;top:52px;left:0;right:0;text-align:center;z-index:6">
+    <div class="kicker">Boss</div>
+    <h2 class="ch" style="margin-top:8px;font-size:46px">The Bishop</h2>
+  </div>
+  <div class="body" style="top:590px">
+    <p style="text-align:center;font-style:italic;color:#c3b29a;font-size:15px;margin-bottom:14px">
+      “Needs no introduction.”</p>
+    <div class="line" style="font-family:'Cinzel',Georgia,serif;font-size:14px;color:var(--hot);
+      border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:8px 0;
+      margin-bottom:12px;text-align:center">
+      Atk +8 · Def +6 · Grit 20 · Armor 8 · Poise 10 · 45 ft
+    </div>
+    <p style="font-size:13.5px">Whatever ascension the Crucible has been promising, the Bishop has
+      already taken a piece of it. He is dressed for a coronation and moves like something that no
+      longer needs to breathe. He will let you speak first. He may even answer.</p>
+    <div class="ab" style="font-size:13px;color:var(--dim);margin-bottom:6px">
+      <b class="hl">Longbow &amp; Spear.</b> Reach 10 ft, and <em class="t">Holding Ground</em> — closing on him
+      arms a Setup against you before you ever swing.</div>
+    <div class="ab" style="font-size:13px;color:var(--dim);margin-bottom:6px">
+      <b class="hl">Protected by Fate.</b> The world declines to let him be hit cleanly.</div>
+    <div class="ab" style="font-size:13px;color:var(--dim);margin-bottom:6px">
+      <b class="hl">Sweeping.</b> When he makes a melee attack, he makes it against everything in reach.</div>
+    <div class="ab" style="font-size:13px;color:var(--dim)">
+      <b class="hl">Wound — God's Divine Punishment.</b> Miss him by 5 or more and the failure costs you
+      1 Grit. Swinging wildly at the Bishop is its own punishment.</div>
+  </div>
+  <div class="folio fl-l">20</div><div class="folio fl-r">The Crucible</div>
+</div><div class="spine"></div></div>
+  <div class="face back" data-page="24"><div class="pg">
+  <div class="art" data-bgi="grave-wretch.jpg" style="background-size:1560px 2635px;background-position:-395px -690px;opacity:.26"></div>
+  <div class="shade" style="background:linear-gradient(180deg,#06090b 0%,rgba(6,9,11,.90) 24%,rgba(6,9,11,.94) 100%)"></div>
+  <div class="body" style="top:74px">
+    <h2 class="ch" style="font-size:34px">The Fallen</h2>
+    <p style="font-size:13px;font-style:italic;color:#b9a892;margin-top:6px;line-height:1.5">
+      Occultists obsessed with the far side of death. Their territory is not conquered so much as
+      <em class="t">extinguished</em> — the light goes out of it, and then the dead walk in from
+      the treeline.</p>
+
+    <div class="mob" style="margin-top:12px">
+      <div class="n">Thralls</div>
+      <div class="q">“A human husk absent of morality.”</div>
+      <div class="s">Atk +0 · Def +0 · Grit 1 · 30 ft</div>
+      <div class="d">Innate claws. One is nothing. Forty is a tide.
+        <b class="hl">Horde Tactics:</b> within 10 ft of two other Thralls, it attacks at advantage.</div>
+    </div>
+    <div class="mob">
+      <div class="n">Carrions</div>
+      <div class="q">“Vultures composed mostly of bone, with some patches of skin for flight.”</div>
+      <div class="s">Atk +5 · Def +5 · Grit 5 · Armor 2 · Poise 3 · 55 ft flying</div>
+      <div class="d">Innate talons. <b class="hl">Snatch (2):</b> grappled and carried off until a DC 18
+        Athletics test. <b class="hl">Aerial Maneuvers (1 Fear):</b> in flight, attacks against it are
+        at disadvantage.</div>
+    </div>
+
+    <div class="cre" style="margin-top:10px;margin-bottom:14px">
+      <div class="plate">
+        <div class="im" data-bgi="grave-wretch.jpg" style="background-size:302px 510px;background-position:-30px -8px"></div>
+        <div class="fade"></div>
+      </div>
+      <div class="info">
+        <div class="nm2">Death Knights<span class="tier cold">Elite</span></div>
+        <div class="qt">“There are fates worse than death.”</div>
+        <div class="line">Atk +3 · Def +2 · Grit 4 · Armor 3 · Poise 3 · 35 ft</div>
+        <div class="txt">Whatever they were in life, they were trained — and the training survived
+          the man. Alone a Death Knight is a middling opponent. The danger is that it is never alone,
+          and it knows exactly what to do with the bodies around it.</div>
+        <div class="ab"><b>Longsword, heater shield, chainmail.</b></div>
+        <div class="ab"><b>Command the Horde (1 Fear):</b> every Thrall within 30 ft immediately takes a
+          free action. Kill the knight, or drown.</div>
+      </div>
+    </div>
+
+    <div class="cre" style="margin-bottom:0">
+      <div class="plate">
+        <div class="im" data-bgi="snow-brute.jpg" style="background-size:300px 433px;background-position:-34px -40px"></div>
+        <div class="fade"></div>
+      </div>
+      <div class="info">
+        <div class="nm2">Ogres<span class="tier cold">Elite</span></div>
+        <div class="qt">“A towering wall of flesh and bone with little to no thinking abilities.
+          Perfect for any headstrong task.”</div>
+        <div class="line">Atk +10 · Def +3 · Grit 8 · Armor 4 · Poise 4 · 25 ft</div>
+        <div class="txt">The Fallen do not waste a large corpse. Slow, stupid and catastrophic on
+          contact — an Ogre telegraphs everything it intends to do and does it anyway, because
+          nothing you can do about it has ever mattered before.</div>
+        <div class="ab"><b>Innate fists.</b> <b>Slam:</b> a margin of 10+ yields <b>4</b> maneuver points instead of 3.</div>
+        <div class="ab"><b>Windup (1 Fear):</b> it forgoes this turn to raise its arms — and on its next
+          turn its attack bonus is <b>doubled</b>. Move, or be somewhere else entirely.</div>
+      </div>
+    </div>
+  </div>
+  <div class="folio fl-l">21</div><div class="folio fl-r">The Fallen</div>
+</div><div class="spine"></div></div>
+</div>
+<div class="leaf" data-leaf="12">
+  <div class="face front" data-page="25"><div class="pg">
+  <div class="art" data-bgi="rain-revenant.jpg" style="background-size:880px 1360px;background-position:-32px -60px"></div>
+  <div class="shade" style="background:linear-gradient(180deg,rgba(6,9,11,.74) 0%,rgba(6,9,11,.10) 22%,transparent 40%,rgba(6,9,11,.88) 62%,#06090b 84%)"></div>
+  <div style="position:absolute;top:52px;left:0;right:0;text-align:center;z-index:6">
+    <div class="kicker">Boss</div>
+    <h2 class="ch" style="margin-top:8px;font-size:42px">Death Incarnate</h2>
+  </div>
+  <div class="body" style="top:576px">
+    <p style="text-align:center;font-style:italic;color:#c3b29a;font-size:15px;margin-bottom:14px">
+      “Death realised into a physical form — though there's nothing quick or painless about it.”</p>
+    <div style="font-family:'Cinzel',Georgia,serif;font-size:14px;color:var(--hot);
+      border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:8px 0;
+      margin-bottom:12px;text-align:center">
+      Atk +8 · Def +8 · Grit 10 · Armor 6 · Poise 6 · 45 ft
+    </div>
+    <p style="font-size:13.5px">Not a lich, not a knight, not a man. Something the Fallen reached for
+      and successfully caught. It fights patiently, repairs itself between blows, and leaves more
+      of itself behind on the field with every passing turn.</p>
+    <div class="ab" style="font-size:13px;color:var(--dim);margin-bottom:6px">
+      <b class="hl">Death Bringer greatsword, darksteel plate, pavise shield.</b></div>
+    <div class="ab" style="font-size:13px;color:var(--dim);margin-bottom:6px">
+      <b class="hl">Born from Ash and Bone.</b> Regains <b class="hl">1 Grit</b> at the start of each of its
+      turns. You cannot out-wait it — you must break it.</div>
+    <div class="ab" style="font-size:13px;color:var(--dim);margin-bottom:6px">
+      <b class="hl">Visage of Fear (1 Fear).</b> All within 30 ft test DC 18 Willpower or become
+      <em class="t">Afraid</em> — closing the distance means rolling at disadvantage.</div>
+    <div class="ab" style="font-size:13px;color:var(--dim)">
+      <b class="hl">Wound — Straight to Hell.</b> Each turn it must spend an action to clear its mind.
+      If it does not, a shadow Thrall claws its way up within 30 ft and joins the fight.</div>
+    <p style="text-align:center;font-style:italic;color:var(--faint);font-size:12.5px;margin:18px 0 0">
+      Running the Fallen: they do not negotiate and they are not in a hurry. Spend Fear on numbers,
+      not on damage — and let the party hear them long before they see anything.</p>
+  </div>
+  <div class="folio fl-l">22</div><div class="folio fl-r">The Fallen</div>
+</div><div class="spine"></div></div>
+  <div class="face back" data-page="26"><div class="pg">
+  <div class="art" data-bgi="forest-soldier.jpg" style="background-size:1000px 1344px;background-position:-100px -120px"></div>
+  <div class="shade sh-bottom"></div>
+  <div class="body" style="top:500px">
+    <div class="kicker">The Region</div>
+    <h2 class="ch" style="margin-top:8px;font-size:38px">The Common Folk</h2>
+    <div class="fl"><i></i><b>◆</b><i></i></div>
+    <p>Caught between the Crucible's conversions and the Fallen's onslaughts, ordinary settlements
+      find themselves needing walls, and warm bodies to stand on them. To live under either power is
+      torment at best and a death sentence at worst.</p>
+    <p>So the free towns train their own. Hardened, often augmented by means they only half understand,
+      these fighters call themselves <b class="hl">Tempers</b> — and in most such places they are the
+      highest authority there is.</p>
+    <p style="font-style:italic;color:var(--faint)">You are one of them. Or you were. Or you will be,
+      if you live through the night.</p>
+  </div>
+  <div class="folio fl-l">The World</div><div class="folio fl-r">23</div>
+</div><div class="spine"></div></div>
+</div>
+<div class="leaf" data-leaf="13">
+  <div class="face front" data-page="27"><div class="pg">
+  <div class="art" data-bgi="ruined-cathedral.jpg" style="background-size:1000px 1373px;background-position:-92px -120px;opacity:.72"></div>
+  <div class="shade" style="background:linear-gradient(180deg,rgba(6,9,11,.60) 0%,rgba(6,9,11,.34) 14%,rgba(6,9,11,.74) 42%,rgba(6,9,11,.88) 74%,rgba(6,9,11,.94) 100%)"></div>
+  <div class="body" style="top:70px">
+    <div class="kicker">The Region</div>
+    <h2 class="ch" style="margin-top:8px;font-size:34px">The Road</h2>
+    <p style="font-size:13px;font-style:italic;color:#b9a892;margin:10px 0 22px;line-height:1.55">
+      Between the free towns there is no law and no road worth the name — only the paths people wear
+      into the ground, and the things that have learned to wait beside them.</p>
+
+    <div class="cre sm">
+      <div class="plate">
+        <div class="im" data-bgi="arrow-riddled.jpg" style="background-size:335px 435px;background-position:-17px -117px"></div>
+        <div class="fade"></div>
+      </div>
+      <div class="info">
+        <div class="nm2">The Long Walk Back</div>
+        <div class="qt">“He made it four miles. Nobody could tell him to stop.”</div>
+        <div class="txt">A Temper walks out of an ambush wearing the arrows. This is what
+          <em class="t">Wounds</em> look like at the table: he is not dead and he is not fine — his
+          Grit ceiling has dropped, and every mile costs him more than it should. Parry has no
+          cleric to wave this away. Somebody treats it, or he carries it.</div>
+      </div>
+    </div>
+
+    <div class="cre sm">
+      <div class="plate">
+        <div class="im" data-bgi="grass-duel.jpg" style="background-size:310px 372px;background-position:-15px -55px"></div>
+        <div class="fade"></div>
+      </div>
+      <div class="info">
+        <div class="nm2">Meeting in the Grass</div>
+        <div class="qt">“Two Tempers, one field, one thing they both want.”</div>
+        <div class="txt">Not every fight is a monster. Free towns hire the same people, and
+          sometimes those people are hired against each other — a duel of equals where both sides
+          roll, both sides parry, and the first <em class="t">Perfect Parry</em> decides who is
+          still standing at dusk.</div>
+      </div>
+    </div>
+
+    <div class="cre sm">
+      <div class="plate">
+        <div class="im" data-bgi="banner-rider.jpg" style="background-size:274px 457px;background-position:0 -196px"></div>
+        <div class="fade"></div>
+      </div>
+      <div class="info">
+        <div class="nm2">Under Someone's Banner</div>
+        <div class="qt">“The colours change. The work does not.”</div>
+        <div class="txt">Riders carry word between the holdfasts, and a banner buys passage almost
+          everywhere — right up until it does not. Whose flag you ride under is the closest thing
+          this world has to a faction sheet, and it is meant to change over a campaign.</div>
+      </div>
+    </div>
+
+    <p style="text-align:center;font-style:italic;color:var(--faint);font-size:12.5px;margin:4px 0 0">
+      Nothing out here is neutral. It is only undecided.</p>
+  </div>
+  <div class="folio fl-l">24</div><div class="folio fl-r">The World</div>
+</div><div class="spine"></div></div>
+  <div class="face back" data-page="28"><div class="pg">
+  <div class="art" data-bgi="snow-brute.jpg" style="background-size:1180px 1703px;background-position:-182px -120px;opacity:.44"></div>
+  <div class="shade" style="background:linear-gradient(180deg,#06090b 0%,rgba(6,9,11,.60) 20%,rgba(6,9,11,.55) 44%,rgba(6,9,11,.90) 72%,#06090b 100%)"></div>
+  <div class="shade vig"></div>
+
+  <div style="position:absolute;top:74px;left:0;right:0;text-align:center;z-index:6">
+    <div class="kicker" style="letter-spacing:.5em">Roll against each other</div>
+  </div>
+
+  <div class="body" style="top:404px;left:88px;right:88px;text-align:center">
+    <h1 class="big" style="font-size:62px">Parry</h1>
+    <div class="fl" style="margin:18px 90px"><i></i><b>◆</b><i></i></div>
+
+    <p class="lead" style="font-size:15.5px;text-align:left;margin-bottom:12px">
+      One die each. You swing, they answer — and the <b class="hl">gap between the two rolls</b> is
+      everything you get to spend. Cut them, disarm them, drive them into the fire. Read the swing
+      perfectly and your blades bind, and the whole fight turns over.</p>
+    <p style="font-size:14px;text-align:left;margin-bottom:0">
+      Monsters do not die of attrition here. They die when their <b class="hl">guard finally
+      breaks</b> — and everything before that moment is you looking for the crack.</p>
+
+    <div class="fl" style="margin:22px 130px"><i></i><b>◆</b><i></i></div>
+
+    <div class="two" style="gap:16px;text-align:left;font-size:12.5px;color:var(--faint)">
+      <div><b class="hl" style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+        font-family:'Cinzel',Georgia,serif">No turn order</b><br>
+        The spotlight moves on the parity of the dice. Nobody waits their turn.</div>
+      <div><b class="hl" style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+        font-family:'Cinzel',Georgia,serif">No hit points</b><br>
+        Grit, Wounds and Armor Slots. Every point of it hurts to lose.</div>
+    </div>
+  </div>
+
+  <div style="position:absolute;bottom:74px;left:0;right:0;text-align:center;z-index:6" class="cz">
+    <div style="font-size:11px;letter-spacing:.32em;color:#8d7f6a;text-transform:uppercase">A Revelry Project</div>
+    <div style="font-size:10px;letter-spacing:.28em;color:#5e564a;text-transform:uppercase;margin-top:9px">
+      Rules in active development · Playtest draft
+    </div>
+    <div style="font-size:9.5px;letter-spacing:.2em;color:#463f36;text-transform:uppercase;margin-top:16px">
+      Artwork shown is placeholder reference — not licensed for distribution
+    </div>
+  </div>
+</div><div class="spine"></div></div>
+</div>
+        <div class="zone l"></div>
+        <div class="zone r"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="hud">
+  <button class="btn" id="prev">‹ Prev</button>
+  <div id="count"></div>
+  <div id="track"><div id="fill"></div><div class="knob" id="knob"></div></div>
+  <button class="btn" id="next">Next ›</button>
+</div>
+
+<script>
+
+const NAV = [{"page": 1, "title": "COVER"}, {"page": 2, "title": "EPIGRAPH"}, {"page": 3, "title": "CONTENTS"}, {"page": 4, "title": "THE GAME"}, {"page": 5, "title": "THE LOOP"}, {"page": 6, "title": "ATTACK & DEFENSE (left)"}, {"page": 7, "title": "PERFECT PARRY (right)"}, {"page": 8, "title": "MANEUVERS"}, {"page": 9, "title": "GRIT & WOUNDS"}, {"page": 10, "title": "POISE"}, {"page": 11, "title": "MANA"}, {"page": 12, "title": "DOMAINS I"}, {"page": 13, "title": "DOMAINS II"}, {"page": 14, "title": "YOUR CHARACTER"}, {"page": 15, "title": "TRAITS"}, {"page": 16, "title": "ARMS"}, {"page": 17, "title": "ARMOR"}, {"page": 18, "title": "REST & RECOVERY"}, {"page": 19, "title": "DEATH MOVES"}, {"page": 20, "title": "BESTIARY OPENER"}, {"page": 21, "title": "CRUCIBLE \u2014 RANK & FILE"}, {"page": 22, "title": "CRUCIBLE \u2014 ELITES"}, {"page": 23, "title": "THE BISHOP"}, {"page": 24, "title": "FALLEN \u2014 RANK & FILE"}, {"page": 25, "title": "DEATH INCARNATE"}, {"page": 26, "title": "THE WORLD"}, {"page": 27, "title": "THE ROAD"}, {"page": 28, "title": "BACK COVER"}], NP = 28;
+const stage=document.getElementById('stage'), scaler=document.getElementById('scaler'),
+      fitbox=document.getElementById('fitbox'), leaves=[...document.querySelectorAll('.leaf')],
+      NL=leaves.length, cnt=document.getElementById('count'), fill=document.getElementById('fill'),
+      knob=document.getElementById('knob'), toc=document.getElementById('toc');
+let cur=0;            // leaves flipped (spread mode)
+let sp=1;             // current page (single mode)
+let single=false;
+
+const clampL=v=>Math.max(0,Math.min(NL,v));
+const clampP=v=>Math.max(1,Math.min(NP,v));
+const isSingle=()=>window.innerWidth<900||window.innerWidth/window.innerHeight<1.02;
+
+/* ── art windowing: only leaves near the open spread carry their images ── */
+const SPAN=2;
+const seen=new Set();
+function art(l,on){
+  if(l._on===on) return; l._on=on;
+  l.querySelectorAll('[data-bgi]').forEach(e=>{
+    e.style.backgroundImage = on ? "url('"+e.dataset.bgi+"')" : '';
+  });
+}
+function warm(l){
+  l.querySelectorAll('[data-bgi]').forEach(e=>{
+    const u=e.dataset.bgi;
+    if(seen.has(u)) return; seen.add(u);
+    const im=new Image(); im.src=u;
+  });
+}
+function window_(){
+  const c = single ? Math.floor((sp-1)/2) : cur;
+  leaves.forEach((l,i)=>{
+    const d=Math.abs(i-c), near=d<=SPAN;
+    art(l,near);
+    l.classList.toggle('far',d>SPAN+1);
+  });
+  // quietly pre-decode the next leaf out in each direction
+  [c-SPAN-1,c+SPAN+1].forEach(i=>{ if(leaves[i]) warm(leaves[i]); });
+}
+
+function apply(){
+  if(single){
+    leaves.forEach((l,i)=>l.classList.toggle('act',i===Math.floor((sp-1)/2)));
+    document.querySelectorAll('.face').forEach(f=>f.classList.remove('show'));
+    const lf=leaves[Math.floor((sp-1)/2)];
+    if(lf) lf.querySelector((sp-1)%2===0?'.face.front':'.face.back').classList.add('show');
+    stage.style.transform='none';
+  }else{
+    leaves.forEach((l,i)=>{
+      const f=i<cur;
+      l.classList.toggle('flipped',f);
+      l.style.zIndex = f ? (i+1) : (NL-i);
+    });
+    stage.style.transform='translateX('+(cur===0?-408:(cur===NL?408:0))+'px)';
+  }
+  window_();
+  hud();
+}
+
+function hud(){
+  let lo,hi;
+  if(single){ lo=hi=sp; }
+  else if(cur===0){ lo=hi=1; }
+  else { lo=cur*2; hi=Math.min(NP,cur*2+1); }
+  cnt.textContent = (lo===hi?('Page '+lo):(lo+'–'+hi)) + '  /  ' + NP;
+  const pct = (hi-1)/(NP-1);
+  fill.style.width=(pct*100)+'%'; knob.style.left=(pct*100)+'%';
+  document.getElementById('prev').disabled = (single?sp<=1:cur<=0);
+  document.getElementById('next').disabled = (single?sp>=NP:cur>=NL);
+  const p = single?sp:hi;
+  let best=null;
+  NAV.forEach(x=>{ if(x.page<=p) best=x.page; });
+  toc.querySelectorAll('a').forEach(a=>a.classList.toggle('on',+a.dataset.p===best));
+}
+
+function go(d){
+  document.getElementById('hint').classList.add('gone');
+  if(single){ const nx=clampP(sp+d); if(nx===sp)return; sp=nx; apply(); return; }
+  const nx=clampL(cur+d); if(nx===cur) return;
+  const idx = d>0 ? cur : cur-1;
+  const el=leaves[idx];
+  el.classList.remove('far'); art(el,true); el.classList.add('moving');
+  cur=nx; apply();
+  el.style.zIndex=999;
+  clearTimeout(el._t); el._t=setTimeout(()=>{el.classList.remove('moving');apply();},860);
+}
+
+function jump(page){
+  page=clampP(page);
+  if(single){ sp=page; } else { cur = page<=1 ? 0 : Math.floor(page/2); }
+  apply();
+}
+
+function fit(){
+  const was=single; single=isSingle();
+  if(was!==single){
+    if(single){ sp = cur===0?1:cur*2; }
+    else { cur = sp<=1?0:Math.floor(sp/2); }
+    document.body.classList.toggle('single',single);
+  }
+  const W = single?816:1632, H=1056;
+  const k = Math.min((window.innerWidth-32)/W,(window.innerHeight-96)/H);
+  scaler.style.transform='scale('+k+')';
+  fitbox.style.width=(W*k)+'px'; fitbox.style.height=(H*k)+'px';
+  scaler.style.width=W+'px'; scaler.style.height=H+'px';
+  if(was!==single) apply();
+}
+
+// ── controls ──────────────────────────────────────────────────────────────
+document.getElementById('prev').onclick=()=>go(-1);
+document.getElementById('next').onclick=()=>go(1);
+document.querySelector('.zone.l').onclick=()=>go(-1);
+document.querySelector('.zone.r').onclick=()=>go(1);
+addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' ')  {e.preventDefault();go(1);}
+  if(e.key==='ArrowLeft' ||e.key==='PageUp')                 {e.preventDefault();go(-1);}
+  if(e.key==='Home') jump(1);
+  if(e.key==='End')  jump(NP);
+  if(e.key==='c'||e.key==='C') toc.classList.toggle('open');
+  if(e.key==='f'||e.key==='F') fsToggle();
+  if(e.key==='Escape') toc.classList.remove('open');
+});
+const track=document.getElementById('track');
+track.onclick=e=>{const r=track.getBoundingClientRect();jump(Math.round((e.clientX-r.left)/r.width*(NP-1))+1);};
+document.getElementById('tocBtn').onclick=()=>toc.classList.toggle('open');
+toc.querySelectorAll('a').forEach(a=>a.onclick=e=>{e.preventDefault();jump(+a.dataset.p);
+  if(single||window.innerWidth<1200) toc.classList.remove('open');});
+function fsToggle(){ const d=document.documentElement;
+  if(document.fullscreenElement) document.exitFullscreen(); else d.requestFullscreen&&d.requestFullscreen(); }
+document.getElementById('fsBtn').onclick=fsToggle;
+let tx=null;
+addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+addEventListener('touchend',e=>{ if(tx===null)return; const dx=e.changedTouches[0].clientX-tx;
+  if(Math.abs(dx)>45) go(dx<0?1:-1); tx=null; },{passive:true});
+addEventListener('resize',fit);
+fit(); apply();
+setTimeout(()=>document.getElementById('hint').classList.add('gone'),7000);
+
+</script>
+</body>
+</html>
